@@ -1,0 +1,898 @@
+[
+  {
+    "skill": "editorial-archival-motion",
+    "name": "editorial-archival-motion",
+    "repo": "local/reference-V1-distilled",
+    "source_url": "file:///c:/Motion/refrence/V1.mp4",
+    "relative_path": "skills/editorial-archival-motion/SKILL.md",
+    "description": "Editorial Documentary & Archival Motion-Podcast style distilled from reference V1.mp4 (studio relighting, B&W Noir, 3D paper unroll, ink engravings, PCB flowcharts, light leaks, tilted dossier cards, felt-piano BGM & tactile SFX)."
+  },
+  {
+    "skill": "investigative-essay-motion",
+    "name": "investigative-essay-motion",
+    "repo": "local/reference-V2-V3-distilled",
+    "source_url": "file:///c:/Motion/refrence/V2.mp4",
+    "relative_path": "skills/investigative-essay-motion/SKILL.md",
+    "description": "Investigative YouTube Video Essay & Documentary Commentary style distilled from V2.mp4 & V3.mp4 (Raymond Chin / RC): CRT micro-grid, 16mm dust/scratches, 3D-tilted shallow-DOF news clippings, red/yellow highlighters, scrolling doc HUD, camera-pan split kinetic/tier diagrams, audio waveform circles, and tense investigative scoring."
+  },
+  {
+    "skill": "remotion-best-practices",
+    "name": "remotion-best-practices",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-best-practices/SKILL.md",
+    "description": "Router for all Remotion skills"
+  },
+  {
+    "skill": "remotion-captions",
+    "name": "remotion-captions",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-captions/SKILL.md",
+    "description": "Transcribing, displaying and animating captions"
+  },
+  {
+    "skill": "remotion-create",
+    "name": "remotion-create",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-create/SKILL.md",
+    "description": "Create a new Remotion video"
+  },
+  {
+    "skill": "remotion-docs",
+    "name": "remotion-docs",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-docs/SKILL.md",
+    "description": "Search Remotion documentation"
+  },
+  {
+    "skill": "remotion-elements",
+    "name": "remotion-elements",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-elements/SKILL.md",
+    "description": "Installs Elements, reusable video components such as titles, backgrounds, charts and caption styles, into a Remotion project with `npx remotion elements use`. Registers Element libraries in Remotion Studio with `npx remotion elements add-library`. Use when giv"
+  },
+  {
+    "skill": "remotion-interactivity",
+    "name": "remotion-interactivity",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-interactivity/SKILL.md",
+    "description": "Structures Remotion markup so layers, timing and styles are editable in Remotion Studio. Use when writing a new composition or restructuring existing markup."
+  },
+  {
+    "skill": "remotion-maps",
+    "name": "remotion-maps",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-maps/SKILL.md",
+    "description": "Remotion Map animation knowledge"
+  },
+  {
+    "skill": "remotion-markup",
+    "name": "remotion-markup",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-markup/SKILL.md",
+    "description": "Content, animation and effects best practices"
+  },
+  {
+    "skill": "remotion-multimedia",
+    "name": "remotion-multimedia",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-multimedia/SKILL.md",
+    "description": "Interacting with Mediabunny"
+  },
+  {
+    "skill": "remotion-render",
+    "name": "remotion-render",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-render/SKILL.md",
+    "description": "Export a Remotion video, still image, or editable OpenTimelineIO timeline"
+  },
+  {
+    "skill": "remotion-studio",
+    "name": "remotion-studio",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-studio/SKILL.md",
+    "description": "Preview a Remotion video"
+  },
+  {
+    "skill": "remotion-upgrade",
+    "name": "remotion-upgrade",
+    "repo": "remotion-dev/skills",
+    "source_url": "https://github.com/remotion-dev/skills",
+    "relative_path": "skills/remotion-upgrade/SKILL.md",
+    "description": "Upgrade Remotion, and related packages"
+  },
+  {
+    "skill": "captions-overlay",
+    "name": "captions-overlay",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/captions-overlay/SKILL.md",
+    "description": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitl"
+  },
+  {
+    "skill": "changelog-video",
+    "name": "changelog-video",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/changelog-video/SKILL.md",
+    "description": "Turn a weekly changelog .md into a finished branded changelog video (square 1080, ~45-60s, Annie VO, animated brand background, mock-UI visualizations, lowkey captions). Use when the user provides a changelog/digest markdown and wants the weekly video, or says"
+  },
+  {
+    "skill": "cut-the-curve",
+    "name": "cut-the-curve",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/cut-the-curve/SKILL.md",
+    "description": "The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoom-through, cut-the-curve, waterfall cut, rack-focus blur-cut) plus the two in-scene techniques — waterfall ENTRY (staggered arrival cascades for title cards / segment openers) and the"
+  },
+  {
+    "skill": "motion-doctrine",
+    "name": "motion-doctrine",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/motion-doctrine/SKILL.md",
+    "description": "GATEWAY — load FIRST before composing any HyperFrames animation or video. The high-level motion law that makes a multi-scene video feel like ONE continuous camera move instead of a stack of independently-animated slides. Covers the vector law (how you exit det"
+  },
+  {
+    "skill": "oversized-cursor",
+    "name": "oversized-cursor",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/oversized-cursor/SKILL.md",
+    "description": "House-style oversized macOS cursor technique for HyperFrames launch videos. Load whenever a scene involves cursors or a pointer-led action, when kicking off a UI scene, when igniting a morph/transition/typing run with a click, or when a scene reads as static, "
+  },
+  {
+    "skill": "seam-craft",
+    "name": "seam-craft",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/seam-craft/SKILL.md",
+    "description": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut o"
+  },
+  {
+    "skill": "canopy-part-title",
+    "name": "canopy-part-title",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/canopy-part-title/SKILL.md",
+    "description": "Leaves sweep through the frame and part to reveal the headline. HyperFrames block, 1920×1080, 12s, 11 variables."
+  },
+  {
+    "skill": "code-slice-hero",
+    "name": "code-slice-hero",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/code-slice-hero/SKILL.md",
+    "description": "A tiled headline surface flips cell by cell under a sweeping depth field to reveal the rear headline. HyperFrames block, 1920×1080, 8s, 18 variables."
+  },
+  {
+    "skill": "cuboid-carousel",
+    "name": "cuboid-carousel",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/cuboid-carousel/SKILL.md",
+    "description": "A chain of bevelled cuboids rides a travelling wave as a content carousel. HyperFrames block, 1920×1080, 6.666666666666667s, 40 variables."
+  },
+  {
+    "skill": "frost-sequence-camera-orbit",
+    "name": "frost-sequence-camera-orbit",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/frost-sequence-camera-orbit/SKILL.md",
+    "description": "An orbiting camera follows an ice logo as it breaks apart, reforms into two text moments, and fades. HyperFrames block, 1920×1080, 22.5s, 216 variables."
+  },
+  {
+    "skill": "glass-shard-title",
+    "name": "glass-shard-title",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/glass-shard-title/SKILL.md",
+    "description": "Glass shards fly in through fog and tile themselves into the headline. HyperFrames block, 1920×1080, 12.16s, 19 variables."
+  },
+  {
+    "skill": "orbit-card",
+    "name": "orbit-card",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/orbit-card/SKILL.md",
+    "description": "A single feature card orbits a dot sphere on approved Blender camera motion. HyperFrames block, 1920×1080, 10s, 4 variables."
+  },
+  {
+    "skill": "wireframe-portal-title",
+    "name": "wireframe-portal-title",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/wireframe-portal-title/SKILL.md",
+    "description": "A wireframe portal bursts open, the title comes through, then its letters swap into a second phrase. HyperFrames block, 1920×1080, 8s, 9 variables."
+  },
+  {
+    "skill": "registry-pinned-command",
+    "name": "registry-pinned-command",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/registry-pinned-command/SKILL.md",
+    "description": ""
+  },
+  {
+    "skill": "hyperframes",
+    "name": "hyperframes",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/hyperframes/SKILL.md",
+    "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and wh"
+  },
+  {
+    "skill": "hyperframes-cli",
+    "name": "hyperframes-cli",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/hyperframes-cli/SKILL.md",
+    "description": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures."
+  },
+  {
+    "skill": "hyperframes-registry",
+    "name": "hyperframes-registry",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/hyperframes-registry/SKILL.md",
+    "description": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain"
+  },
+  {
+    "skill": "media-use",
+    "name": "media-use",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/media-use/SKILL.md",
+    "description": "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that look"
+  },
+  {
+    "skill": "remotion-to-hyperframes",
+    "name": "remotion-to-hyperframes",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/remotion-to-hyperframes/SKILL.md",
+    "description": "Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Canvas, Lottie, Three.js, p5.js, canvas or plain HTML/CSS animation, or renders from Manim, After Effects or Blender. Use to p"
+  },
+  {
+    "skill": "reverse-any-video",
+    "name": "reverse-any-video",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/reverse-any-video/SKILL.md",
+    "description": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video, or 「复刻这个视频」「照着这个视频做一个」."
+  },
+  {
+    "skill": "slideshow",
+    "name": "slideshow",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/slideshow/SKILL.md",
+    "description": "Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by `hyperframes present` - or turn an existing page into one. Use when the person wants a deck or presentation rather tha"
+  },
+  {
+    "skill": "style-sampling",
+    "name": "style-sampling",
+    "repo": "heygen-com/hyperframes",
+    "source_url": "https://github.com/heygen-com/hyperframes",
+    "relative_path": "skills/style-sampling/SKILL.md",
+    "description": "Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for \"an episode of\", \"in the style of\", \"sample this style\", 「用这个风格做一集」. One video to "
+  },
+  {
+    "skill": "motion-design",
+    "name": "motion-design",
+    "repo": "lottiefiles/motion-design-skill",
+    "source_url": "https://github.com/lottiefiles/motion-design-skill",
+    "relative_path": "skills/motion-design/SKILL.md",
+    "description": ">"
+  },
+  {
+    "skill": "design-motion-principles",
+    "name": "design-motion-principles",
+    "repo": "kylezantos/design-motion-principles",
+    "source_url": "https://github.com/kylezantos/design-motion-principles",
+    "relative_path": "skills/design-motion-principles/SKILL.md",
+    "description": "Motion and interaction design expert based on Emil Kowalski, Jakub Krehel, and Jhey Tompkins' techniques. Two modes — build interactive components with purposeful motion, or audit existing animations to catch AI-slop motion patterns (audit emits a branded HTML"
+  },
+  {
+    "skill": "after-effects",
+    "name": "after-effects",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/after-effects/SKILL.md",
+    "description": "This skill should be used when the user asks anything about Adobe After Effects — to \"write an After Effects expression\", \"make a wiggle / loopOut / inertial bounce\", \"rig a control with a slider / null\", \"build a MOGRT / Essential Graphics template\", \"export "
+  },
+  {
+    "skill": "animation-principles",
+    "name": "animation-principles",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/animation-principles/SKILL.md",
+    "description": "This skill should be used when the user asks to \"make this animation feel natural\", \"fix motion that feels stiff/floaty/cheap\", \"my animation looks robotic\", \"choose an easing curve\", \"how do I use the Graph Editor\", \"add overshoot or bounce\", \"Easy Ease isn't"
+  },
+  {
+    "skill": "beat-sync-editing",
+    "name": "beat-sync-editing",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/beat-sync-editing/SKILL.md",
+    "description": "This skill should be used when the user asks to \"cut to the beat\", \"fix the pacing\", \"edit this sequence\", \"sync cuts to music/BPM\", \"add a match cut / J-cut / L-cut\", \"build a speed ramp\", or \"plan a shot sequence / edit timeline\". Covers editing rhythm, tran"
+  },
+  {
+    "skill": "color-motion",
+    "name": "color-motion",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/color-motion/SKILL.md",
+    "description": "This skill should be used when the user asks to \"build a color palette for a motion piece\", \"make a gradient background\", \"animate a color transition\", \"interpolate colors smoothly\", \"fix muddy/gray gradients\", \"convert colors to OKLCH\", \"color-grade a video f"
+  },
+  {
+    "skill": "logo-animation",
+    "name": "logo-animation",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/logo-animation/SKILL.md",
+    "description": "This skill should be used when the user asks to \"animate our logo\", \"make a logo intro/stinger\", \"build a brand reveal\", \"create an app splash animation\", \"loop a loader logo\", \"draw on our SVG mark\", \"morph an icon into the wordmark\", or \"sync the logo to a s"
+  },
+  {
+    "skill": "motion-art-direction",
+    "name": "motion-art-direction",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/motion-art-direction/SKILL.md",
+    "description": "This skill should be used when the user asks to \"direct a motion graphics video\", \"do creative/art direction for a video\", \"define a motion language\", \"set the tone and pacing\", \"make the animation feel consistent\", \"decide what to animate (and what not to)\", "
+  },
+  {
+    "skill": "motion-background",
+    "name": "motion-background",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/motion-background/SKILL.md",
+    "description": "This skill should be used when the user asks to \"add an animated background\", \"build a mesh/gradient background\", \"make an aurora/shader background\", \"add constellation/particle background\", \"animated hero background\", or \"a subtle looping background behind co"
+  },
+  {
+    "skill": "remotion-video",
+    "name": "remotion-video",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/remotion-video/SKILL.md",
+    "description": "This skill should be used when the user asks to \"make a video with Remotion\", \"create a programmatic/data-driven video in React\", \"render an MP4/GIF from code\", \"animate with useCurrentFrame/interpolate/spring\", \"sync video to audio/beats\", or \"render a templa"
+  },
+  {
+    "skill": "shot-composition",
+    "name": "shot-composition",
+    "repo": "iart-ai/motion-design-skills",
+    "source_url": "https://github.com/iart-ai/motion-design-skills",
+    "relative_path": "skills/shot-composition/SKILL.md",
+    "description": "This skill should be used when the user asks to \"compose a frame\", \"set up a grid\", \"plan shot composition\", \"place the focal point\", \"decide where elements enter and exit\", \"add a parallax/camera move\", \"adapt a layout for 16:9 / 9:16 / 1:1\", or \"keep content"
+  },
+  {
+    "skill": "acestep",
+    "name": "acestep",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/acestep/SKILL.md",
+    "description": "AI music generation with ACE-Step 1.5 — background music, vocal tracks, covers, stem extraction, audio repainting, and continuation for video production. Use when generating music, soundtracks, jingles, or working with audio stems. Triggers include background "
+  },
+  {
+    "skill": "blender",
+    "name": "blender",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/blender/SKILL.md",
+    "description": "3D scenes, character acting and product shots from a shot spec, rendered in Blender, as a finished film, as clips for any other build (moviepy, a video job, an editor), or as elements of a Remotion video (transparent characters over a scene, a Remotion render "
+  },
+  {
+    "skill": "elevenlabs",
+    "name": "elevenlabs",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/elevenlabs/SKILL.md",
+    "description": "Generate AI voiceovers, sound effects, and music using ElevenLabs APIs. Use when creating audio content for videos, podcasts, or games. Triggers include generating voiceovers, narration, dialogue, sound effects from descriptions, background music, soundtrack g"
+  },
+  {
+    "skill": "ffmpeg",
+    "name": "ffmpeg",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/ffmpeg/SKILL.md",
+    "description": "Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for Remotion. Triggers include converting GIF to MP4, resizing video, extracting audio, compressing files, or any media transformat"
+  },
+  {
+    "skill": "ideogram4",
+    "name": "ideogram4",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/ideogram4/SKILL.md",
+    "description": "Prompting patterns for Ideogram 4 text-to-image — best-in-class in-image text rendering and exact color/layout control via structured JSON captions. Use when generating images that need legible on-image text (title cards, thumbnails, logos, signage, CTAs), pre"
+  },
+  {
+    "skill": "ltx2",
+    "name": "ltx2",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/ltx2/SKILL.md",
+    "description": "AI video generation with LTX-2.3 22B — text-to-video, image-to-video clips for video production. Use when generating video clips, animating images, creating b-roll, animated backgrounds, or motion content. Triggers include video generation, animate image, b-ro"
+  },
+  {
+    "skill": "moviepy",
+    "name": "moviepy",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/moviepy/SKILL.md",
+    "description": "Python video composition with moviepy 2.x — overlaying deterministic text on AI-generated video (LTX-2, SadTalker), compositing clips, single-file build.py video projects. Use when adding labels/captions/lower-thirds to LTX-2 or SadTalker outputs, building sho"
+  },
+  {
+    "skill": "parody-short",
+    "name": "parody-short",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/parody-short/SKILL.md",
+    "description": "Comedy shorts about a group's own life - a team's launch, quarter end, office move or leaving do; a club's season; a class's year; a family's Christmas - or about a shared topic everyone recognises (video calls, the return to the office), told in a borrowed ge"
+  },
+  {
+    "skill": "playwright-recording",
+    "name": "playwright-recording",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/playwright-recording/SKILL.md",
+    "description": "Record browser interactions as video using Playwright. Use for capturing demo videos, app walkthroughs, and UI flows for Remotion videos. Triggers include recording a demo, capturing browser video, screen recording a website, or creating walkthrough footage."
+  },
+  {
+    "skill": "qwen-edit",
+    "name": "qwen-edit",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/qwen-edit/SKILL.md",
+    "description": "AI image editing prompting patterns for Qwen-Image (Qwen-Image-Edit-2511 by default, Qwen-Image-2.1 as a non-commercial Modal opt-in). Use when editing photos while preserving identity, reframing cropped images, changing clothing or accessories, adjusting pose"
+  },
+  {
+    "skill": "remotion",
+    "name": "remotion",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/remotion/SKILL.md",
+    "description": "Toolkit-specific Remotion patterns — custom transitions, shared components, and project conventions. For core Remotion framework knowledge (hooks, animations, rendering, etc.), see the `remotion-official` skill."
+  },
+  {
+    "skill": "remotion-official",
+    "name": "remotion-best-practices",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/remotion-official/SKILL.md",
+    "description": "Router for all Remotion skills"
+  },
+  {
+    "skill": "synthetic-ui-demo",
+    "name": "synthetic-ui-demo",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/synthetic-ui-demo/SKILL.md",
+    "description": "Product demo and release-notes videos with no screen recording. Rebuild the app's screens as static React from its source code, then drive them in Remotion with a scripted cursor and camera (lib/components Stage + Cursor). Use when making a product walkthrough"
+  },
+  {
+    "skill": "video-design",
+    "name": "video-design",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/video-design/SKILL.md",
+    "description": "Visual design for videos - colour by act, type scale, chart and layout rules for 16:9 and 9:16 scenes, a design.md handoff that any design skill can fill, and a contact-sheet critique of the render. Use when designing or refining how a video looks (title cards"
+  },
+  {
+    "skill": "video-toolkit",
+    "name": "video_toolkit",
+    "repo": "digitalsamba/agent-video-toolkit",
+    "source_url": "https://github.com/digitalsamba/agent-video-toolkit",
+    "relative_path": "skills/video-toolkit/SKILL.md",
+    "description": "Make short explainer videos from a brief with agent-video-toolkit: submit a scene spec, poll a job, get a QC-checked MP4. Also covers the individual tools (AI voiceover, images, clips, music, talking heads) for custom work."
+  },
+  {
+    "skill": "kajisho5-ffmpeg",
+    "name": "ffmpeg-skill",
+    "repo": "kajisho5/ffmpeg-skill",
+    "source_url": "https://github.com/kajisho5/ffmpeg-skill",
+    "relative_path": "skills/kajisho5-ffmpeg/SKILL.md",
+    "description": "Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a ree"
+  },
+  {
+    "skill": "ffmpeg-skill",
+    "name": "ffmpeg-skill",
+    "repo": "kajisho5/ffmpeg-skill",
+    "source_url": "https://github.com/kajisho5/ffmpeg-skill",
+    "relative_path": "skills/ffmpeg-skill/SKILL.md",
+    "description": "Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a ree"
+  },
+  {
+    "skill": "ffmpeg-analyse-video",
+    "name": "ffmpeg-analyse-video",
+    "repo": "fabriqaai/ffmpeg-analyse-video-skill",
+    "source_url": "https://github.com/fabriqaai/ffmpeg-analyse-video-skill",
+    "relative_path": "skills/ffmpeg-analyse-video/SKILL.md",
+    "description": "Analyse video content by extracting frames with ffmpeg and using AI vision"
+  },
+  {
+    "skill": "bryanwhl-ffmpeg-editor",
+    "name": "ffmpeg-video-editor",
+    "repo": "bryanwhl/ffmpeg-video-editor",
+    "source_url": "https://github.com/bryanwhl/ffmpeg-video-editor",
+    "relative_path": "skills/bryanwhl-ffmpeg-editor/SKILL.md",
+    "description": ">"
+  },
+  {
+    "skill": "motion-video-director",
+    "name": "motion-video-director",
+    "repo": "mattypark/Motion-graphics-skill",
+    "source_url": "https://github.com/mattypark/Motion-graphics-skill",
+    "relative_path": "skills/motion-video-director/SKILL.md",
+    "description": "Plan, direct, and produce code-drawn 2D/3D motion graphics and edited videos (reels, hooks, SaaS/product explainers, talking-head edits) on the user's local machine through any coding agent that has terminal + file access (Claude Code, Codex, Cursor, Claude De"
+  },
+  {
+    "skill": "remotion-video-director",
+    "name": "remotion-video-director",
+    "repo": "BayramAnnakov/remotion-video-director",
+    "source_url": "https://github.com/BayramAnnakov/remotion-video-director",
+    "relative_path": "skills/remotion-video-director/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "google-stitch__remotion",
+    "name": "remotion",
+    "repo": "google-labs-code/stitch-skills",
+    "source_url": "https://github.com/google-labs-code/stitch-skills",
+    "relative_path": "skills/google-stitch__remotion/SKILL.md",
+    "description": "Generate walkthrough videos from Stitch projects using Remotion with smooth transitions, zooming, and text overlays"
+  },
+  {
+    "skill": "taste-design",
+    "name": "taste-design",
+    "repo": "google-labs-code/stitch-skills",
+    "source_url": "https://github.com/google-labs-code/stitch-skills",
+    "relative_path": "skills/taste-design/SKILL.md",
+    "description": "Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance."
+  },
+  {
+    "skill": "fal-audio",
+    "name": "fal-audio",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/fal-audio/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "fal-image-to-video",
+    "name": "fal-image-to-video",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/fal-image-to-video/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "fal-text-to-video",
+    "name": "fal-text-to-video",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/fal-text-to-video/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "fal-video-to-video",
+    "name": "fal-video-to-video",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/fal-video-to-video/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-audio-processing",
+    "name": "ffmpeg-audio-processing",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-audio-processing/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-captions-subtitles",
+    "name": "ffmpeg-captions-subtitles",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-captions-subtitles/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-command-syntax",
+    "name": "ffmpeg-command-syntax",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-command-syntax/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-deinterlacing-telecine",
+    "name": "ffmpeg-deinterlacing-telecine",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-deinterlacing-telecine/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-filter-complex-patterns",
+    "name": "ffmpeg-filter-complex-patterns",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-filter-complex-patterns/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-fundamentals-2025",
+    "name": "ffmpeg-fundamentals-2025",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-fundamentals-2025/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-hardware-acceleration",
+    "name": "ffmpeg-hardware-acceleration",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-hardware-acceleration/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-noise-reduction",
+    "name": "ffmpeg-noise-reduction",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-noise-reduction/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-stabilization-360",
+    "name": "ffmpeg-stabilization-360",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-stabilization-360/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-video-analysis",
+    "name": "ffmpeg-video-analysis",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-video-analysis/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-animation-timing-reference",
+    "name": "ffmpeg-animation-timing-reference",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-animation-timing-reference/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-color-grading-chromakey",
+    "name": "ffmpeg-color-grading-chromakey",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-color-grading-chromakey/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-glitch-distortion-effects",
+    "name": "ffmpeg-glitch-distortion-effects",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-glitch-distortion-effects/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-karaoke-animated-text",
+    "name": "ffmpeg-karaoke-animated-text",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-karaoke-animated-text/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-kinetic-captions",
+    "name": "ffmpeg-kinetic-captions",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-kinetic-captions/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-shapes-graphics",
+    "name": "ffmpeg-shapes-graphics",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-shapes-graphics/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-transitions-effects",
+    "name": "ffmpeg-transitions-effects",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-transitions-effects/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-waveforms-visualization",
+    "name": "ffmpeg-waveforms-visualization",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-waveforms-visualization/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-cicd-runners",
+    "name": "ffmpeg-cicd-runners",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-cicd-runners/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-cloudflare-containers",
+    "name": "ffmpeg-cloudflare-containers",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-cloudflare-containers/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-docker-containers",
+    "name": "ffmpeg-docker-containers",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-docker-containers/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-modal-containers",
+    "name": "ffmpeg-modal-containers",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-modal-containers/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-streaming",
+    "name": "ffmpeg-streaming",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-streaming/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-webassembly-workers",
+    "name": "ffmpeg-webassembly-workers",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-webassembly-workers/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-opencv-integration",
+    "name": "ffmpeg-opencv-integration",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-opencv-integration/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-pyav-integration",
+    "name": "ffmpeg-pyav-integration",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-pyav-integration/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "ffmpeg-python-integration-reference",
+    "name": "ffmpeg-python-integration-reference",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/ffmpeg-python-integration-reference/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "viral-video-animated-captions",
+    "name": "viral-video-animated-captions",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/viral-video-animated-captions/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "viral-video-hook-templates",
+    "name": "viral-video-hook-templates",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/viral-video-hook-templates/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "viral-video-platform-specs",
+    "name": "viral-video-platform-specs",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/viral-video-platform-specs/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "python-ffmpeg",
+    "name": "python-ffmpeg",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/python-ffmpeg/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "python-video-pipeline",
+    "name": "python-video-pipeline",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/python-video-pipeline/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "tailwindcss-animations",
+    "name": "tailwindcss-animations",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/tailwindcss-animations/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "viral-video-hooks-retention",
+    "name": "viral-video-hooks-retention",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/viral-video-hooks-retention/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "viral-video-long-form",
+    "name": "viral-video-long-form",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/viral-video-long-form/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "viral-video-platform-algorithms",
+    "name": "viral-video-platform-algorithms",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/viral-video-platform-algorithms/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "viral-video-short-form",
+    "name": "viral-video-short-form",
+    "repo": "josiahsiegel/claude-plugin-marketplace",
+    "source_url": "https://github.com/josiahsiegel/claude-plugin-marketplace",
+    "relative_path": "skills/viral-video-short-form/SKILL.md",
+    "description": "|"
+  },
+  {
+    "skill": "n0an-ffmpeg__ffmpeg",
+    "name": "ffmpeg",
+    "repo": "n0an/ffmpeg-skill",
+    "source_url": "https://github.com/n0an/ffmpeg-skill",
+    "relative_path": "skills/n0an-ffmpeg__ffmpeg/SKILL.md",
+    "description": "FFmpeg command recipes and flag reference for when the deliverable is command text, not a media file - a one-liner to paste into a terminal, a CI/Makefile/shell script snippet, a review of an existing ffmpeg command, or an explanation of encoding flags (CRF, p"
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "project": "RC Investigative Video Essay Showcase (V2 + V3 Templates)",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 26.0,
+  "aroll_segments": [],
+  "scenes": [
+    {
+      "type": "archive_yellow_sub",
+      "start": 0.0,
+      "end": 2.5,
+      "preview_t": 1.3,
+      "crt": false,
+      "dust": true,
+      "subtitles": [
+        { "start": 0.2, "end": 1.2, "text": "MSCI usul bursa saham RI" },
+        { "start": 1.2, "end": 2.4, "text": "turun ke Standalone" }
+      ]
+    },
+    {
+      "type": "kinetic_punch_title",
+      "start": 2.5,
+      "end": 5.0,
+      "preview_t": 3.8,
+      "top": "KARENA YANG TERDAMPAK",
+      "bottom": "ITU MANUSIA",
+      "invert": false
+    },
+    {
+      "type": "news_3d_clipping",
+      "start": 5.0,
+      "end": 8.0,
+      "preview_t": 6.8,
+      "breadcrumb": ["HOME", "NEWS", "EKONOMI"],
+      "headline": "174 ribu kasus ISPA di wilayah karhutla 40 ribu dialami balita",
+      "source": "Kompas.tv",
+      "date": "Selasa, 22 September 2026 • 20:23 WIB",
+      "lead": "Kabut asap lintas batas meluas ke beberapa provinsi dan negara tetangga, memicu lonjakan kasus infeksi saluran pernapasan akut.",
+      "highlights": [
+        { "phrase": "174 ribu kasus ISPA", "start": 5.4, "end": 6.1 },
+        { "phrase": "40 ribu dialami balita", "start": 6.1, "end": 6.7 }
+      ]
+    },
+    {
+      "type": "dark_quote_red_hl",
+      "start": 8.0,
+      "end": 11.0,
+      "preview_t": 9.8,
+      "quote": "Deputi Bidang Klimatologi BMKG menjelaskan awal musim hujan di Indonesia terjadi tidak bersamaan. Sebagian besar wilayah baru akan mengawali musim hujan pada bulan November 2026 (24,66% wilayah) dan Desember 2026 (17,31% wilayah).",
+      "source": "SUMBER // SIARAN PERS RESMI BMKG",
+      "highlights": [
+        { "phrase": "hujan pada bulan November 2026 (24,66% wilayah)", "start": 8.5, "end": 9.2 },
+        { "phrase": "Desember 2026 (17,31% wilayah)", "start": 9.2, "end": 9.7 }
+      ]
+    },
+    {
+      "type": "split_figure_dossier",
+      "start": 11.0,
+      "end": 13.8,
+      "preview_t": 12.6,
+      "name": "CARLOS SAINZ",
+      "role": "(PEMBALAP F1)",
+      "proof_quote": "Saya sempat membaca sedikit tentang hal ini, Singapura rasanya bukan tempat paling sehat untuk bernapas, mengingat polusi udara akibat kebakaran hutan.",
+      "proof_author": "Carlos Sainz • Pembalap F1",
+      "proof_source": "NOWDOTS"
+    },
+    {
+      "type": "aroll_hud_scroll",
+      "start": 13.8,
+      "end": 17.0,
+      "preview_t": 15.6,
+      "emblem": "LAW",
+      "doc_title": "ASEAN Agreement on Transboundary Haze Pollution",
+      "eyebrow": "DAN TERNYATA LAGI",
+      "punchline": "KITA LAGI DI AMBANG MELANGGAR\nHUKUM INTERNASIONAL",
+      "scroll_px": 220,
+      "doc_lines": [
+        "# PART I. GENERAL PROVISIONS",
+        "Article 1. Use of Terms",
+        "Article 2. Objective",
+        "Article 3. Principles",
+        "Article 4. General Obligations",
+        "# PART II. MONITORING & ASSESSMENT",
+        "Article 5. ASEAN Co-ordinating Centre",
+        "Article 6. Competent Authorities",
+        "Article 7. Monitoring & Early Warning",
+        "Article 8. Assessment & Risk Control",
+        "Article 9. Prevention & Preparedness",
+        "Article 11. National Emergency Response",
+        "Article 12. Joint Emergency Response"
+      ]
+    },
+    {
+      "type": "split_kinetic_and_tier",
+      "start": 17.0,
+      "end": 20.0,
+      "preview_t": 19.2,
+      "side": "right",
+      "mode": "tier_diagram",
+      "warn_label": "Standalone",
+      "sarcasm_tag": "liga sampah",
+      "drop_token": "ID",
+      "drop_t": 17.8,
+      "sarcasm_t": 18.5,
+      "peers": ["AR", "JM", "PA", "BA", "BG", "LB", "NG", "UA", "ZW"]
+    },
+    {
+      "type": "split_kinetic_and_tier",
+      "start": 20.0,
+      "end": 22.8,
+      "preview_t": 21.8,
+      "side": "left",
+      "mode": "kinetic_lime",
+      "small": "bahasa halusnya",
+      "big": "liga yang\nsangat",
+      "italic": "bermasalah",
+      "lime_big": false,
+      "big_t": 20.3,
+      "italic_t": 20.9
+    },
+    {
+      "type": "audio_waveform_circle",
+      "start": 22.8,
+      "end": 26.0,
+      "preview_t": 24.4,
+      "initials": "BP",
+      "doc_peek": "Data operasional lapangan mencatat masih terdapat 209,78 hektare lahan gambut dalam penanganan aktif oleh tim gabungan di Kalimantan Tengah dan Kalimantan Barat.",
+      "captions": [
+        { "start": 22.9, "end": 24.1, "text": "tapi kami pastikan" },
+        { "start": 24.1, "end": 25.1, "text": "roda kehidupan ini berjalan normal" },
+        { "start": 25.1, "end": 26.0, "text": "lalu lintas, toko-toko..." }
+      ]
+    }
+  ],
+  "transitions": [
+    { "type": "film_burn_marker", "start": 2.30, "end": 2.72, "peak": 0.45 },
+    { "type": "red_mask_wipe", "start": 13.45, "end": 14.15, "peak": 0.50, "text": "TAPI TERNYATA" },
+    { "type": "fade_black", "start": 25.60, "end": 26.00, "dir": "out" }
+  ],
+  "audio": {
+    "bgm_mood": "investigative_tense",
+    "bgm_start_sec": 2.45,
+    "target_lufs": -16.0,
+    "sfx": [
+      { "type": "film_burn_crackle", "t": 2.30, "gain": 0.42 },
+      { "type": "sub_boom", "t": 2.50, "gain": 0.48 },
+      { "type": "card_glide_whoosh", "t": 5.00, "gain": 0.36 },
+      { "type": "marker_swipe", "t": 5.40, "gain": 0.28 },
+      { "type": "marker_swipe", "t": 8.50, "gain": 0.28 },
+      { "type": "shutter_click", "t": 11.00, "gain": 0.40 },
+      { "type": "red_wipe_hit", "t": 13.48, "gain": 0.45 },
+      { "type": "tier_drop_thud", "t": 18.25, "gain": 0.44 },
+      { "type": "card_glide_whoosh", "t": 20.00, "gain": 0.34 }
+    ]
+  }
+}

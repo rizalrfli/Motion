@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Unified Editorial &amp; Investigative Motion Engine v2.0 (V1 + V2/V3)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  #stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    transform-origin: top left;
+  }
+  #stage.portrait {
+    width: 720px;
+    height: 1280px;
+  }
+
+  .scene-layer {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+  }
+  .scene-layer.active {
+    display: block;
+  }
+
+  /* =========================
+     ANALOG TEXTURE OVERLAYS
+     ========================= */
+  .tex-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url('assets/grain.png');
+    background-repeat: repeat;
+    z-index: 40;
+  }
+  .tex-crt {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.42;
+    background-image: url('assets/crt_grid.png');
+    background-repeat: repeat;
+    z-index: 41;
+  }
+  .tex-dust {
+    position: absolute;
+    inset: -60px;
+    pointer-events: none;
+    opacity: 0.48;
+    background-image: url('assets/dust_scratches.png');
+    background-repeat: repeat;
+    z-index: 42;
+  }
+
+  /* =========================
+     SHARED TYPOGRAPHY HELPERS
+     ========================= */
+  .red-pill {
+    display: inline-block;
+    background: #C82326;
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 7px 18px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    transform-origin: center center;
+  }
+  .w-tok {
+    display: inline-block;
+    margin: 0 5px;
+    will-change: transform, opacity;
+  }
+  .hl-span {
+    position: relative;
+    display: inline;
+    padding: 1px 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .hl-block {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    padding: 0 6px;
+  }
+  .hl-bar {
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: 2px;
+    bottom: 2px;
+    z-index: -1;
+    transform-origin: left center;
+  }
+
+  /* =========================================================
+     V1 TEMPLATES (Editorial Archival Motion-Podcast)
+     ========================================================= */
+
+  /* 1. V1: aroll_hook */
+  .t-aroll-hook-wrap {
+    position: absolute;
+    left: 6%; right: 6%;
+    bottom: 11%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  #stage.portrait .t-aroll-hook-wrap { bottom: 13%; }
+  .t-aroll-hook-quote {
+    margin-top: 14px;
+    font-weight: 800;
+    font-size: 36px;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.95);
+  }
+  #stage.portrait .t-aroll-hook-quote { font-size: 33px; }
+
+  /* 2. V1: aroll_noir */
+  .t-aroll-noir-wrap {
+    position: absolute;
+    left: 6%; right: 6%;
+    bottom: 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .t-noir-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 34px;
+    color: #ECECE8;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.9);
+    margin-bottom: 6px;
+  }
+  .t-noir-hero {
+    font-weight: 900;
+    font-size: 52px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.94);
+  }
+  #stage.portrait .t-noir-hero { font-size: 46px; }
+  .t-noir-ul {
+    margin-top: 10px;
+    width: 220px;
+    height: 5px;
+    background: #C82326;
+    transform-origin: left center;
+    box-shadow: 0 0 14px rgba(200,35,38,0.65);
+  }
+
+  /* 3. V1: aroll_gold_hero */
+  .t-gold-wrap {
+    position: absolute;
+    left: 6%; right: 6%;
+    bottom: 11%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .t-gold-l1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    font-size: 34px;
+    color: #F0F0EC;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.88);
+    margin-bottom: 4px;
+  }
+  .t-gold-l2 {
+    font-weight: 900;
+    font-size: 54px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #F6CA18;
+    text-transform: uppercase;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.86);
+    margin-bottom: 6px;
+  }
+  #stage.portrait .t-gold-l2 { font-size: 50px; }
+  .t-gold-l3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 34px;
+    color: #F0F0EC;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.88);
+  }
+
+  /* 4. V1: paper_note */
+  .t-paper-bg {
+    background: radial-gradient(ellipse at 50% 48%, #161818 0%, #0E1010 70%, #090A0A 100%);
+  }
+  .arch-top {
+    position: absolute;
+    top: 8%; left: 7%; right: 7%;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #4A4E4E;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.7;
+  }
+  #stage.portrait .arch-top { top: 12%; }
+  .arch-bottom {
+    position: absolute;
+    bottom: 8%; left: 7%; right: 7%;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #464A4A;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.75;
+  }
+  #stage.portrait .arch-bottom { bottom: 16%; }
+  .paper-stage {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 720px; height: 420px;
+    transform: translate(-50%, -50%);
+  }
+  #stage.portrait .paper-stage { width: 632px; height: 520px; }
+  .paper-tape {
+    position: absolute;
+    left: -14px; top: 82px;
+    width: 30px; height: 74px;
+    background: rgba(212,212,206,0.36);
+    border: 1px solid rgba(255,255,255,0.12);
+    transform: rotate(-2deg);
+    z-index: 3;
+  }
+  .paper-mask {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    filter: drop-shadow(0 28px 48px rgba(0,0,0,0.78));
+  }
+  .paper-card {
+    position: relative;
+    width: 720px; height: 420px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(0,0,0,0.04)), #C5C5BF;
+    clip-path: polygon(0.3% 0.8%, 12% 0.2%, 28% 0.9%, 47% 0.3%, 68% 0.8%, 85% 0.2%, 99.6% 0.7%, 99.8% 18%, 99.3% 44%, 99.9% 73%, 99.5% 99.1%, 82% 99.6%, 61% 98.9%, 39% 99.5%, 18% 99.0%, 0.4% 99.4%, 0.8% 72%, 0.2% 45%, 0.7% 20%);
+    padding: 48px 46px 36px 48px;
+  }
+  #stage.portrait .paper-card { width: 632px; height: 520px; padding: 56px 46px 38px 48px; }
+  .paper-curl {
+    position: absolute;
+    top: -2px; bottom: -2px; width: 52px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.34) 0%, #A4A49E 18%, #EBEBE6 48%, #D3D3CD 70%, #6E6E6A 90%, rgba(0,0,0,0.52) 100%);
+    box-shadow: 10px 0 28px rgba(0,0,0,0.65);
+    border-radius: 3px;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .paper-eyebrow-row { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+  .paper-eyebrow { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16.5px; color: #C2222B; letter-spacing: 0.12em; white-space: nowrap; }
+  .paper-rule { flex: 1; height: 1.5px; background: rgba(194,34,43,0.65); position: relative; }
+  .paper-rule::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; background: #C2222B; }
+  .paper-text { font-family: 'Arvo', Georgia, serif; font-weight: 700; font-size: 40px; line-height: 1.24; color: #242420; letter-spacing: -0.015em; white-space: pre-line; }
+  .paper-cursor { display: inline-block; width: 4px; height: 42px; background: #242420; vertical-align: -5px; margin-left: 3px; }
+  .paper-ref { position: absolute; bottom: 24px; left: 48px; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; color: #777771; letter-spacing: 0.08em; }
+  .paperclip-svg { position: absolute; top: -22px; right: 44px; width: 46px; height: 104px; z-index: 10; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.42)); }
+
+  /* 5. V1: ink_sketch */
+  .t-sketch-bg {
+    background: radial-gradient(ellipse at 50% 48%, #E2E2DE 0%, #D9D9D5 54%, #9C9C96 100%);
+  }
+  .sketch-grid {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 64px 72px;
+    gap: 44px;
+  }
+  #stage.portrait .sketch-grid {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 130px 54px 80px;
+    gap: 26px;
+  }
+  .sketch-copy { flex: 1; }
+  #stage.portrait .sketch-copy { width: 100%; flex: none; }
+  .sketch-eyebrow { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: #54544F; letter-spacing: 0.12em; margin-bottom: 16px; }
+  .sketch-quote { font-weight: 800; font-size: 32px; line-height: 1.3; letter-spacing: -0.015em; text-transform: uppercase; }
+  #stage.portrait .sketch-quote { font-size: 29.5px; }
+  .sketch-word { position: relative; z-index: 1; display: inline-block; margin-right: 9px; color: #B2B2AC; }
+  .sketch-word.lit { color: #1A1A18; }
+  .sketch-art-wrap {
+    position: relative;
+    width: 460px; height: 520px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  #stage.portrait .sketch-art-wrap { width: 580px; height: 580px; }
+  .sketch-art-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .sketch-focus-pill {
+    position: absolute;
+    width: 240px; height: 92px;
+    border-radius: 50px;
+    border: 1.5px dashed rgba(30,30,28,0.52);
+    background: rgba(226,226,222,0.14);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow: inset 0 0 16px rgba(255,255,255,0.34);
+  }
+  .sketch-hud {
+    position: absolute; right: 56px; bottom: 48px;
+    font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13.5px;
+    color: #5C5C56; letter-spacing: 0.11em; text-transform: uppercase;
+  }
+  #stage.portrait .sketch-hud { bottom: 120px; }
+
+  /* 6. V1: pcb_flowchart & 7. convergence_zoom */
+  .t-dark-matte {
+    background: radial-gradient(ellipse at 50% 46%, #222224 0%, #161618 65%, #0F0F10 100%);
+  }
+  .flow-wrap { position: absolute; inset: 0; transform-origin: 50% 60%; }
+  .flow-header { position: absolute; top: 8%; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+  #stage.portrait .flow-header { top: 11.5%; }
+  .badge-red-lg { background: #C82326; color: #FFFFFF; font-weight: 800; font-size: 24px; letter-spacing: 0.05em; padding: 8px 22px; text-transform: uppercase; }
+  .flow-sub { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #84868A; letter-spacing: 0.22em; }
+  .flow-card {
+    position: absolute; background: #232326; border: 2px solid #E2E2DE; border-radius: 9px;
+    padding: 16px 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .flow-card.lit { border-color: #FFFFFF; background: #2B2B2F; box-shadow: 0 0 28px rgba(200,35,38,0.34), 0 12px 30px rgba(0,0,0,0.5); }
+  .fc-title { font-weight: 800; font-size: 18px; color: #FFFFFF; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .fc-num { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #C82326; font-size: 16px; }
+  .fc-desc { font-weight: 600; font-size: 13.5px; color: #9A9CA0; line-height: 1.32; }
+  .conv-hero-box {
+    position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
+    width: 640px; min-height: 185px;
+    background: #18181A; border: 2.5px solid #F2F2EE; border-radius: 11px;
+    box-shadow: 0 0 52px rgba(200,35,38,0.46), 0 18px 46px rgba(0,0,0,0.72);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 22px 26px 26px;
+  }
+  #stage.portrait .conv-hero-box { width: 576px; }
+  .conv-pill { display: inline-flex; align-items: center; gap: 8px; background: #C82326; color: #FFF; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; padding: 5px 14px; margin-bottom: 16px; }
+  .conv-dot { width: 8px; height: 8px; border-radius: 50%; background: #F5C81C; }
+  .conv-title-big { font-weight: 900; font-size: 52px; color: #FFFFFF; letter-spacing: -0.02em; text-transform: uppercase; }
+  .conv-chips { display: flex; gap: 12px; width: 100%; }
+  .ai-chip { flex: 1; text-align: center; padding: 13px 8px; border-radius: 8px; background: #222226; border: 1.5px solid #3C3C42; font-weight: 800; font-size: 20px; color: #6E7075; }
+  .ai-chip.lit { background: #2B2418; border-color: #F5C81C; color: #FFFFFF; box-shadow: 0 0 22px rgba(245,200,28,0.28); }
+
+  /* 8. V1: dossier_card */
+  .t-dossier-wrap {
+    position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .dossier-card {
+    width: 626px; border-radius: 10px; overflow: hidden; background: #F5F5F0;
+    box-shadow: 0 24px 52px rgba(0,0,0,0.72), 0 0 0 1px rgba(255,255,255,0.14);
+    margin-top: 12px;
+  }
+  .dossier-head { background: #132037; border-bottom: 2px solid #233452; padding: 9px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .dossier-head-l { font-weight: 700; font-size: 13px; color: #E8ECF4; letter-spacing: 0.11em; text-transform: uppercase; }
+  .dossier-head-r { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: #F5C81C; letter-spacing: 0.10em; }
+  .dossier-body { display: flex; align-items: center; padding: 16px 22px 18px 14px; gap: 14px; }
+  .dossier-icon { width: 136px; height: 126px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .dossier-icon img { max-width: 132px; max-height: 126px; object-fit: contain; mix-blend-mode: multiply; }
+  .dossier-title { position: relative; z-index: 1; font-weight: 900; font-size: 38px; line-height: 1.08; letter-spacing: -0.02em; color: #161614; text-transform: uppercase; }
+  .dossier-desc { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 18px; line-height: 1.32; color: #30302C; margin-top: 6px; }
+
+  /* =========================================================
+     V2 / V3 TEMPLATES (Raymond Chin / RC Investigative Essay)
+     ========================================================= */
+
+  /* 9. V2/V3: archive_yellow_sub */
+  .rc-yellow-sub-wrap {
+    position: absolute;
+    left: 8%; right: 8%;
+    bottom: 8.5%;
+    display: flex;
+    justify-content: center;
+  }
+  .rc-yellow-sub {
+    background: #EDE854;
+    color: #111111;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 25px;
+    line-height: 1.2;
+    padding: 7px 18px;
+    border-radius: 8px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.48);
+    letter-spacing: -0.01em;
+    max-width: 92%;
+    text-align: center;
+  }
+  #stage.portrait .rc-yellow-sub { font-size: 23px; }
+  .rc-scratch-line {
+    position: absolute;
+    top: 0; bottom: 0; width: 1.5px;
+    background: rgba(255,255,255,0.28);
+    pointer-events: none;
+    z-index: 38;
+  }
+
+  /* 10. V2: kinetic_punch_title */
+  .rc-kinetic-bg {
+    background: radial-gradient(ellipse at 50% 45%, #2D251C 0%, #171310 55%, #090808 100%);
+  }
+  .rc-kinetic-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 8%;
+    will-change: transform;
+  }
+  .rc-kin-eyebrow {
+    font-weight: 900;
+    font-size: 40px;
+    letter-spacing: 0.02em;
+    color: #DC1E26;
+    text-transform: uppercase;
+    text-shadow: 0 0 24px rgba(220,30,38,0.45);
+    margin-bottom: 6px;
+  }
+  .rc-kin-hero {
+    font-weight: 900;
+    font-size: 98px;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-shadow: 0 0 32px rgba(255,255,255,0.32), 0 8px 30px rgba(0,0,0,0.8);
+  }
+  #stage.portrait .rc-kin-eyebrow { font-size: 28px; }
+  #stage.portrait .rc-kin-hero { font-size: 62px; }
+  .rc-kinetic-wrap.invert .rc-kin-eyebrow { color: #FFFFFF; font-size: 58px; text-shadow: 0 0 24px rgba(255,255,255,0.25); }
+  .rc-kinetic-wrap.invert .rc-kin-hero { color: #DC1E26; font-size: 88px; text-shadow: 0 0 32px rgba(220,30,38,0.45); }
+  #stage.portrait .rc-kinetic-wrap.invert .rc-kin-eyebrow { font-size: 38px; }
+  #stage.portrait .rc-kinetic-wrap.invert .rc-kin-hero { font-size: 58px; }
+
+  /* 11. V2/V3: news_3d_clipping */
+  .rc-news-bg {
+    background: #DCDCE0;
+    perspective: 1150px;
+  }
+  .rc-news-3d-plane {
+    position: absolute;
+    inset: -8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .rc-news-paper {
+    width: 86%;
+    max-width: 1060px;
+    background: #EFEFF2;
+    padding: 56px 68px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.22);
+    color: #161618;
+  }
+  #stage.portrait .rc-news-paper { width: 78%; padding: 34px 28px; }
+  .rc-news-crumb {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #C82326;
+    letter-spacing: 0.03em;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .rc-news-crumb span { color: #7C7E86; margin: 0 8px; }
+  .rc-news-headline {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 46px;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    color: #121215;
+    margin-bottom: 22px;
+  }
+  #stage.portrait .rc-news-headline { font-size: 27px; }
+  .rc-news-meta {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: #6B6D74;
+    margin-bottom: 26px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .rc-news-lead {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: #3E4046;
+  }
+  .rc-news-photo {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    margin-top: 22px;
+    border-radius: 4px;
+    filter: contrast(1.04) saturate(0.92);
+  }
+  .rc-news-img-full {
+    width: 92%;
+    height: auto;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.32);
+  }
+  /* Optical shallow depth-of-field edge blur vignette (exact V2/V3 look!) */
+  .rc-dof-blur-top, .rc-dof-blur-bot {
+    position: absolute;
+    left: 0; right: 0;
+    height: 24%;
+    pointer-events: none;
+    z-index: 35;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .rc-dof-blur-top {
+    top: 0;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 100%);
+  }
+  .rc-dof-blur-bot {
+    bottom: 0;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 100%);
+  }
+  .rc-vignette-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 36;
+    background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.22) 100%);
+  }
+
+  /* 12. V2: dark_quote_red_hl */
+  .rc-darkquote-bg {
+    background: radial-gradient(ellipse at 50% 48%, #1C1B1E 0%, #0E0D10 70%, #070708 100%);
+  }
+  .rc-darkquote-backdrop {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0.22;
+    filter: blur(2px) grayscale(0.4);
+  }
+  .rc-darkquote-box {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 9%;
+    z-index: 10;
+  }
+  .rc-dq-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 33px;
+    line-height: 1.56;
+    color: #EAEAE8;
+    text-shadow: 0 3px 16px rgba(0,0,0,0.8);
+  }
+  #stage.portrait .rc-dq-text { font-size: 27px; line-height: 1.52; }
+  .rc-dq-source {
+    margin-top: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: #8A8C92;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+
+  /* 13. V2: split_figure_dossier */
+  .rc-splitfig-bg {
+    background: #0A0A0C;
+  }
+  .rc-splitfig-grid {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+  #stage.portrait .rc-splitfig-grid { flex-direction: column; }
+  .rc-sf-left {
+    width: 36%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 42%, #17171B 0%, #09090B 80%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+    z-index: 5;
+  }
+  #stage.portrait .rc-sf-left { width: 100%; height: 38%; padding: 48px 24px 20px; }
+  .rc-sf-avatar {
+    width: 245px; height: 245px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.22);
+    box-shadow: 0 18px 46px rgba(0,0,0,0.75);
+    margin-bottom: 26px;
+    background: #1E1E24;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #stage.portrait .rc-sf-avatar { width: 196px; height: 196px; margin-bottom: 18px; }
+  .rc-sf-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .rc-sf-avatar-mono { font-weight: 900; font-size: 72px; color: #F5C81C; letter-spacing: -0.04em; }
+  .rc-sf-name {
+    font-weight: 800;
+    font-size: 31px;
+    color: #FFFFFF;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .rc-sf-role {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 27px;
+    color: #D2D4DC;
+    letter-spacing: 0.02em;
+  }
+  .rc-sf-right {
+    flex: 1;
+    height: 100%;
+    background: #DFDFE3;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+  }
+  #stage.portrait .rc-sf-right { width: 100%; height: 62%; padding: 28px; }
+  .rc-sf-proof-card {
+    width: 92%;
+    background: #14161A;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 36px 38px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    position: relative;
+  }
+  .rc-sf-quote-mark {
+    font-weight: 900;
+    font-size: 70px;
+    line-height: 0.7;
+    color: #E6E62E;
+    margin-bottom: 14px;
+  }
+  .rc-sf-proof-quote {
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.42;
+    color: #F4F4F2;
+    margin-bottom: 24px;
+  }
+  #stage.portrait .rc-sf-proof-quote { font-size: 22px; }
+  .rc-sf-proof-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    padding-top: 14px;
+    font-size: 15px;
+    color: #A0A4AE;
+  }
+  .rc-sf-badge {
+    background: #E6E62E;
+    color: #111111;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 5px 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* 14. V2/V3: aroll_hud_scroll */
+  .rc-hud-left {
+    position: absolute;
+    left: 3.5%;
+    top: 34%;
+    max-width: 28%;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  #stage.portrait .rc-hud-left { top: 10%; left: 6%; max-width: 88%; }
+  .rc-hud-emblem {
+    width: 48px; height: 48px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #C82326;
+    font-weight: 900;
+    font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+  }
+  .rc-hud-doc-title {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.28;
+    color: #F2F2EE;
+    text-shadow: 0 3px 16px rgba(0,0,0,0.85);
+  }
+  .rc-hud-right-mask {
+    position: absolute;
+    right: 3%;
+    top: 6%;
+    bottom: 24%;
+    width: 34%;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.88) 82%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.88) 82%, rgba(0,0,0,0) 100%);
+  }
+  #stage.portrait .rc-hud-right-mask { right: 6%; left: 6%; width: auto; top: 18%; bottom: 64%; opacity: 0.55; }
+  .rc-hud-scroll-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.75;
+    color: rgba(235, 236, 240, 0.72);
+    will-change: transform;
+  }
+  .rc-hud-scroll-text h4 {
+    font-weight: 800;
+    font-size: 15px;
+    color: rgba(255,255,255,0.88);
+    margin: 10px 0 4px;
+    text-transform: uppercase;
+  }
+  .rc-hud-bottom {
+    position: absolute;
+    left: 6%; right: 6%;
+    bottom: 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  #stage.portrait .rc-hud-bottom { bottom: 11%; }
+  .rc-hud-punch {
+    margin-top: 10px;
+    font-weight: 900;
+    font-size: 38px;
+    line-height: 1.14;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.94);
+    letter-spacing: -0.015em;
+  }
+  #stage.portrait .rc-hud-punch { font-size: 30px; }
+
+  /* 15. V2/V3: split_kinetic_and_tier */
+  .rc-split-panel {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 52%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 48px;
+  }
+  .rc-split-panel.right { right: 0; align-items: flex-start; }
+  .rc-split-panel.left  { left: 0; align-items: center; text-align: center; }
+  #stage.portrait .rc-split-panel {
+    left: 5%; right: 5%; width: auto;
+    top: auto; bottom: 8%;
+    padding: 0 12px;
+    align-items: center; text-align: center;
+  }
+  /* Sub-mode A: kinetic_lime (exact V2 57s / V3 18.8s) */
+  .rc-kl-small {
+    font-weight: 600;
+    font-size: 32px;
+    color: #E6FAF8;
+    text-shadow: 0 0 18px rgba(140,240,240,0.35), 0 3px 12px rgba(0,0,0,0.85);
+    margin-bottom: 4px;
+  }
+  .rc-kl-big {
+    font-weight: 900;
+    font-size: 74px;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    text-shadow: -2px 0 10px rgba(0,220,255,0.22), 2px 0 10px rgba(255,60,90,0.18), 0 8px 26px rgba(0,0,0,0.85);
+  }
+  .rc-kl-big.lime { color: #DCDC13; text-shadow: 0 0 26px rgba(220,220,19,0.38), 0 8px 24px rgba(0,0,0,0.85); }
+  #stage.portrait .rc-kl-big { font-size: 56px; }
+  .rc-kl-italic {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 54px;
+    color: #B4DA28;
+    text-shadow: 0 0 22px rgba(180,218,40,0.36), 0 4px 16px rgba(0,0,0,0.85);
+    margin-top: 2px;
+  }
+  #stage.portrait .rc-kl-italic { font-size: 42px; }
+
+  /* Sub-mode B: tier_diagram (exact V3 14.5-17.2s!) */
+  .rc-tier-wrap {
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .rc-tier-bar {
+    background: rgba(54, 54, 56, 0.90);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 7px;
+    padding: 11px 18px;
+    color: #FFFFFF;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.52);
+  }
+  .rc-tier-bar.warn {
+    background: rgba(46, 44, 46, 0.95);
+    border: 2px solid #D62229;
+    box-shadow: 0 0 28px rgba(214,34,41,0.38), 0 14px 36px rgba(0,0,0,0.65);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 18px 18px;
+    gap: 12px;
+  }
+  .rc-tier-note {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #F4EE26;
+  }
+  .rc-tier-sarcasm {
+    display: inline-block;
+    background: #F4EE26;
+    color: #111111;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 2px 10px;
+    margin-left: 10px;
+    border-radius: 3px;
+  }
+  .rc-tier-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 78%;
+  }
+  .rc-peer-pill {
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.14);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: #D4D6DC;
+  }
+  .rc-drop-token {
+    position: absolute;
+    right: 22px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    border: 2.5px solid #F5C81C;
+    box-shadow: 0 0 22px rgba(245,200,28,0.65), 0 10px 24px rgba(0,0,0,0.6);
+    z-index: 12;
+  }
+
+  /* Sub-mode C: side_card (exact V2 63-65s FEED.KALTIM card!) */
+  .rc-sidecard {
+    width: 100%;
+    max-width: 470px;
+    background: #F4F4F2;
+    color: #121214;
+    border-radius: 6px;
+    padding: 28px 30px 32px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    text-align: center;
+  }
+  .rc-sc-brand {
+    text-align: left;
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    border-bottom: 3px solid #121214;
+    display: inline-block;
+    padding-bottom: 2px;
+    margin-bottom: 20px;
+  }
+  .rc-sc-tag {
+    display: inline-block;
+    background: #121214;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    padding: 6px 20px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .rc-sc-quote {
+    font-weight: 800;
+    font-size: 31px;
+    line-height: 1.24;
+    color: #121214;
+    letter-spacing: -0.02em;
+  }
+
+  /* 16. V2: audio_waveform_circle */
+  .rc-wave-bg {
+    background: #0D0E10;
+  }
+  .rc-wave-doc-peek {
+    position: absolute;
+    right: -3%;
+    top: 8%;
+    bottom: 8%;
+    width: 46%;
+    background: linear-gradient(90deg, rgba(13,14,16,1) 0%, rgba(13,14,16,0.65) 38%, rgba(220,220,218,0.22) 100%);
+    padding: 50px 40px 40px 90px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    line-height: 2.05;
+    color: rgba(20,20,22,0.55);
+    filter: blur(0.8px);
+    overflow: hidden;
+  }
+  .rc-wave-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    gap: 24px;
+  }
+  .rc-wave-caption {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 36px;
+    color: #F4F4F0;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.9);
+    min-height: 48px;
+    text-align: center;
+    padding: 0 8%;
+  }
+  .rc-wave-avatar {
+    width: 228px; height: 228px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 0 36px rgba(255,255,255,0.16), 0 18px 46px rgba(0,0,0,0.8);
+    background: #1B1E24;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .rc-wave-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .rc-wave-bars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 68px;
+  }
+  .rc-wbar {
+    width: 3.5px;
+    border-radius: 2px;
+    background: #E8EAEF;
+    box-shadow: 0 0 8px rgba(255,255,255,0.25);
+  }
+
+  /* =========================================================
+     GLOBAL TRANSITION OVERLAYS (V1 + V2/V3)
+     ========================================================= */
+  #tx-amber {
+    position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 84;
+    background: radial-gradient(ellipse at 50% 45%, rgba(235,196,125,0.74), rgba(145,108,56,0.88));
+  }
+  #tx-leak {
+    position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 86;
+    background: linear-gradient(180deg, rgba(255,250,232,0.98) 0%, rgba(248,198,92,0.92) 45%, rgba(226,134,34,0.68) 72%, rgba(160,74,12,0) 100%);
+  }
+  /* NEW V3: 16mm fiery amber/white film-burn with hand-drawn orange marker '<' */
+  #tx-filmburn {
+    position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 88;
+    background: linear-gradient(115deg, rgba(255,250,235,0.98) 0%, rgba(255,232,160,0.96) 52%, rgba(244,158,52,0.92) 72%, rgba(30,14,4,0.65) 100%);
+  }
+  #tx-filmburn svg {
+    position: absolute; left: 2%; top: 14%; width: 22%; height: 42%;
+    filter: drop-shadow(0 0 8px rgba(245,140,20,0.65));
+  }
+  /* NEW V2: Red kinetic mask wipe (TAPI TERNYATA style!) */
+  #tx-redwipe {
+    position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 89;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 12%;
+  }
+  #tx-redwipe-box {
+    position: relative;
+    overflow: hidden;
+    background: #C8161D;
+    padding: 8px 26px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.65);
+  }
+  #tx-redwipe-text {
+    font-weight: 900;
+    font-size: 48px;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  #tx-white {
+    position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; z-index: 92;
+  }
+  #tx-black {
+    position: absolute; inset: 0; background: #000000; opacity: 0; pointer-events: none; z-index: 96;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scenes-root"></div>
+
+  <!-- Global Transition Overlays -->
+  <div id="tx-amber"></div>
+  <div id="tx-leak"></div>
+  <div id="tx-filmburn">
+    <svg viewBox="0 0 220 260" fill="none">
+      <path d="M185 32 L38 134 L178 228" stroke="#E57A10" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 2"/>
+      <path d="M180 38 L44 134 L172 222" stroke="#FFB830" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div id="tx-redwipe">
+    <div id="tx-redwipe-box"><div id="tx-redwipe-text">TAPI TERNYATA</div></div>
+  </div>
+  <div id="tx-white"></div>
+  <div id="tx-black"></div>
+</div>
+
+<script>
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, t0, t1) => clamp((t - t0) / Math.max(0.0001, t1 - t0), 0, 1);
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+const easeOutQuint = x => 1 - Math.pow(1 - x, 5);
+const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let CONFIG = null;
+let SCENE_HANDLERS = [];
+
+function applyViewport(width, height) {
+  const stage = document.getElementById('stage');
+  const isPortrait = height > width;
+  stage.classList.toggle('portrait', isPortrait);
+  const baseW = isPortrait ? 720 : 1280;
+  const baseH = isPortrait ? 1280 : 720;
+  const scale = Math.min(width / baseW, height / baseH);
+  stage.style.transform = `scale(${scale.toFixed(6)})`;
+}
+
+function buildOverlayTextures(opts = {}) {
+  let h = '';
+  if (opts.grain !== false) h += '<div class="tex-grain"></div>';
+  if (opts.crt) h += '<div class="tex-crt"></div>';
+  if (opts.dust) h += '<div class="tex-dust"></div>';
+  return h;
+}
+
+// Inject highlights cleanly inside text — supports multi-line inline wrapping with smooth left-to-right marker sweep!
+function renderHighlightedHTML(text, highlights = [], defaultColor = '#F4EE26', textColor = null) {
+  let out = esc(text);
+  highlights.forEach((hl, idx) => {
+    const phrase = typeof hl === 'string' ? hl : hl.phrase;
+    const color = (typeof hl === 'object' && hl.color) ? hl.color : defaultColor;
+    const tCol = (typeof hl === 'object' && hl.textColor) ? hl.textColor : textColor;
+    const ep = esc(phrase);
+    const styleTxt = tCol ? `color:${tCol};` : '';
+    const repl = `<span class="hl-span" data-hl-idx="${idx}" data-hl-col="${color}" style="${styleTxt}background-repeat:no-repeat;background-image:linear-gradient(${color},${color});background-size:0% 100%;">${ep}</span>`;
+    out = out.replace(ep, repl);
+  });
+  return out;
+}
+
+function createSceneMount(sc, idx) {
+  const root = document.getElementById('scenes-root');
+  const div = document.createElement('div');
+  div.className = 'scene-layer';
+  div.id = `sc_${idx}`;
+  const isPortrait = (CONFIG.height || 720) > (CONFIG.width || 1280);
+  const s0 = sc.start;
+  const s1 = sc.end;
+  const type = sc.type;
+
+  // ========================================================
+  // 1. V1: aroll_hook
+  // ========================================================
+  if (type === 'aroll_hook') {
+    const lines = sc.lines || [];
+    const linesHtml = lines.map(ln =>
+      `<div>${ln.map(tok => `<span class="w-tok" data-t="${tok.t}">${esc(tok.w)}</span>`).join('')}</div>`
+    ).join('');
+    div.innerHTML = `
+      <div class="t-aroll-hook-wrap">
+        <div class="red-pill" id="sc_${idx}_pill" style="font-size:${isPortrait ? 19 : 21}px">${esc(sc.eyebrow || '')}</div>
+        <div class="t-aroll-hook-quote">${linesHtml}</div>
+      </div>`;
+    root.appendChild(div);
+    return (t) => {
+      const p = easeOutCubic(prog(t, s0 + 0.14, s0 + 0.34));
+      const pill = div.querySelector(`#sc_${idx}_pill`);
+      pill.style.opacity = p;
+      pill.style.transform = `scaleX(${(0.2 + 0.8 * p).toFixed(4)})`;
+      div.querySelectorAll('.w-tok').forEach(el => {
+        const wt = parseFloat(el.dataset.t);
+        const wp = easeOutCubic(prog(t, wt, wt + 0.14));
+        el.style.opacity = wp;
+        el.style.transform = `translateY(${((1 - wp) * 10).toFixed(2)}px)`;
+      });
+    };
+  }
+
+  // ========================================================
+  // 2. V1: aroll_noir
+  // ========================================================
+  if (type === 'aroll_noir') {
+    const linesHtml = (sc.lines || []).map(ln =>
+      `<div>${ln.map(tok => `<span class="w-tok" data-t="${tok.t}">${esc(tok.w)}</span>`).join('')}</div>`
+    ).join('');
+    div.innerHTML = `
+      <div class="t-aroll-noir-wrap">
+        <div class="t-noir-serif">${esc(sc.setup || '')}</div>
+        <div class="t-noir-hero">${linesHtml}</div>
+        <div class="t-noir-ul"></div>
+      </div>`;
+    root.appendChild(div);
+    return (t) => {
+      const sp = easeOutCubic(prog(t, sc.setup_t ?? (s0 + 0.12), (sc.setup_t ?? (s0 + 0.12)) + 0.24));
+      const ser = div.querySelector('.t-noir-serif');
+      ser.style.opacity = sp; ser.style.transform = `translateY(${((1 - sp) * 10).toFixed(1)}px)`;
+      div.querySelectorAll('.w-tok').forEach(el => {
+        const wt = parseFloat(el.dataset.t);
+        const wp = easeOutCubic(prog(t, wt, wt + 0.14));
+        el.style.opacity = wp;
+        el.style.transform = `translateY(${((1 - wp) * 12).toFixed(1)}px) scale(${(0.95 + 0.05 * wp).toFixed(4)})`;
+      });
+      const ulT = sc.underline_t ?? (s1 - 0.85);
+      const ulP = easeOutCubic(prog(t, ulT, ulT + 0.32));
+      const ul = div.querySelector('.t-noir-ul');
+      ul.style.transform = `scaleX(${ulP.toFixed(4)})`;
+      ul.style.opacity = ulP > 0.01 ? 1 : 0;
+    };
+  }
+
+  // ========================================================
+  // 3. V1: aroll_gold_hero
+  // ========================================================
+  if (type === 'aroll_gold_hero') {
+    div.innerHTML = `
+      <div class="t-gold-wrap">
+        <div class="t-gold-l1">${esc(sc.line1 || '')}</div>
+        <div class="t-gold-l2">${esc(sc.hero || '')}</div>
+        <div class="t-gold-l3">${esc(sc.line3 || '')}</div>
+      </div>`;
+    root.appendChild(div);
+    return (t) => {
+      const t1 = sc.t1 ?? (s0 + 0.5), t2 = sc.t2 ?? (s0 + 1.4), t3 = sc.t3 ?? (s0 + 2.3);
+      const p1 = easeOutCubic(prog(t, t1, t1 + 0.26));
+      const p2 = easeOutCubic(prog(t, t2, t2 + 0.26));
+      const p3 = easeOutCubic(prog(t, t3, t3 + 0.26));
+      const e1 = div.querySelector('.t-gold-l1'), e2 = div.querySelector('.t-gold-l2'), e3 = div.querySelector('.t-gold-l3');
+      e1.style.opacity = p1; e1.style.transform = `translateY(${((1-p1)*10).toFixed(1)}px)`;
+      e2.style.opacity = p2; e2.style.transform = `translateY(${((1-p2)*12).toFixed(1)}px) scale(${(0.94+0.06*p2).toFixed(4)})`;
+      e3.style.opacity = p3; e3.style.transform = `translateY(${((1-p3)*10).toFixed(1)}px)`;
+    };
+  }
+
+  // ========================================================
+  // 4. V1: paper_note
+  // ========================================================
+  if (type === 'paper_note') {
+    div.classList.add('t-paper-bg');
+    const paperW = isPortrait ? 632 : 720;
+    div.innerHTML = `
+      <div class="arch-top">
+        <div><div>${esc(sc.top_left_1 || '00+ // ARCHIVE')}</div><div>${esc(sc.top_left_2 || '')}</div></div>
+        <div>${esc(sc.top_right || 'ARCHIVE REF. 01')}</div>
+      </div>
+      <div class="paper-stage">
+        <div class="paper-tape"></div>
+        <div class="paper-mask">
+          <div class="paper-card">
+            <div class="paper-eyebrow-row">
+              <div class="paper-eyebrow">${esc(sc.eyebrow || 'SHIFT 01')}</div>
+              <div class="paper-rule"></div>
+            </div>
+            <div class="paper-text"></div>
+            <div class="paper-ref">${esc(sc.ref_stamp || 'REF // SESSION.01')}</div>
+          </div>
+        </div>
+        <div class="paper-curl"></div>
+        <svg class="paperclip-svg" viewBox="0 0 60 130" fill="none">
+          <defs><linearGradient id="cg_${idx}" x1="0" y1="0" x2="60" y2="130" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F6F7F9"/><stop offset="35%" stop-color="#B9BEC4"/><stop offset="65%" stop-color="#E7EAEE"/><stop offset="100%" stop-color="#7B8087"/></linearGradient></defs>
+          <path d="M44 36 L44 96 C44 109 35 118 24 118 C13 118 6 109 6 96 L6 26 C6 15 14 7 25 7 C36 7 44 15 44 26 L44 82 C44 90 38 96 30 96 C22 96 17 90 17 82 L17 34" stroke="rgba(0,0,0,0.38)" stroke-width="8" stroke-linecap="round" transform="translate(2,3)"/>
+          <path d="M44 36 L44 96 C44 109 35 118 24 118 C13 118 6 109 6 96 L6 26 C6 15 14 7 25 7 C36 7 44 15 44 26 L44 82 C44 90 38 96 30 96 C22 96 17 90 17 82 L17 34" stroke="url(#cg_${idx})" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M44 36 L44 96 C44 109 35 118 24 118 C13 118 6 109 6 96 L6 26 C6 15 14 7 25 7 C36 7 44 15 44 26 L44 82 C44 90 38 96 30 96 C22 96 17 90 17 82 L17 34" stroke="rgba(255,255,255,0.75)" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="arch-bottom"><div>${esc(sc.bot_1 || '')}</div><div>${esc(sc.bot_2 || '')}</div></div>
+      ${buildOverlayTextures({ grain: true })}`;
+    root.appendChild(div);
+    const parts = sc.parts || [];
+    return (t) => {
+      const unroll = easeOutQuint(prog(t, s0, s0 + 0.38));
+      const wPct = 10 + 90 * unroll;
+      div.querySelector('.paper-mask').style.width = `${wPct.toFixed(2)}%`;
+      const curl = div.querySelector('.paper-curl');
+      if (unroll < 0.995) {
+        curl.style.display = 'block';
+        curl.style.left = `${((wPct / 100) * paperW - 22).toFixed(1)}px`;
+        curl.style.transform = `scaleX(${Math.max(0.08, 1 - Math.pow(unroll, 2.2)).toFixed(3)})`;
+        curl.style.opacity = clamp((1 - unroll) * 4, 0, 1);
+      } else curl.style.display = 'none';
+
+      div.querySelector('.paper-tape').style.opacity = easeOutCubic(prog(t, s0 + 0.06, s0 + 0.24));
+      const clipP = easeOutCubic(prog(t, s0 + 0.45, s0 + 0.76));
+      const clip = div.querySelector('.paperclip-svg');
+      clip.style.opacity = clipP;
+      clip.style.transform = `translateY(${((1 - clipP) * -76).toFixed(1)}px) rotate(${(12 - 7 * clipP).toFixed(2)}deg)`;
+
+      let html = '';
+      for (const p of parts) {
+        if (t < p.start) break;
+        const pp = prog(t, p.start, p.end);
+        const n = Math.floor(pp * p.text.length + (pp >= 1 ? 0 : 0.99));
+        const sub = esc(p.text.slice(0, Math.min(p.text.length, n)));
+        if (p.highlight) {
+          const hlP = easeOutCubic(prog(t, p.hl_start ?? p.end, (p.hl_start ?? p.end) + 0.34));
+          html += `<span class="hl-block"><span class="hl-bar" style="background:#F5C81C;transform:scaleX(${hlP.toFixed(4)})"></span>${sub}</span>`;
+        } else html += sub.replace(/\n/g, '<br>');
+      }
+      if (t >= s0 + 0.20 && t < s1 - 0.15 && (Math.floor(t * 5) % 2 === 0)) html += '<span class="paper-cursor"></span>';
+      div.querySelector('.paper-text').innerHTML = html;
+    };
+  }
+
+  // ========================================================
+  // 5. V1: ink_sketch
+  // ========================================================
+  if (type === 'ink_sketch') {
+    div.classList.add('t-sketch-bg');
+    const qLines = (sc.quote_lines || []).map((ln, li) => {
+      const words = ln.words.map(w => `<span class="sketch-word" data-t="${w.t}">${esc(w.w)}</span>`).join('');
+      const hl = ln.highlight ? `<span class="hl-bar" data-hl-line="${li}" style="background:#F5C81C;transform:scaleX(0)"></span>` : '';
+      return `<div><span class="hl-block" style="padding:0 4px;">${hl}${words}</span></div>`;
+    }).join('');
+    div.innerHTML = `
+      <div class="sketch-grid">
+        <div class="sketch-copy">
+          <div class="sketch-eyebrow">${esc(sc.eyebrow || '01 // THE METAPHOR')}</div>
+          <div class="sketch-quote">${qLines}</div>
+        </div>
+        <div class="sketch-art-wrap">
+          <img class="sketch-img" src="${esc(sc.image || 'assets/sketch_ai_metaphor.png')}" alt="Sketch">
+          <div class="sketch-focus-pill" style="top:${sc.pill_top || '36%'};left:${sc.pill_left || '24%'};"></div>
+        </div>
+      </div>
+      <div class="sketch-hud">${esc(sc.hud || 'OPTICAL FOCUS: LOCKED')}</div>
+      ${buildOverlayTextures({ grain: true })}`;
+    root.appendChild(div);
+    return (t) => {
+      div.querySelectorAll('.sketch-word').forEach(el => el.classList.toggle('lit', t >= parseFloat(el.dataset.t)));
+      (sc.quote_lines || []).forEach((ln, li) => {
+        if (!ln.highlight) return;
+        const bar = div.querySelector(`[data-hl-line="${li}"]`);
+        if (bar) bar.style.transform = `scaleX(${easeOutCubic(prog(t, ln.hl_start, ln.hl_end)).toFixed(4)})`;
+      });
+      div.querySelector('.sketch-img').style.transform = `scale(${(1 + 0.04 * prog(t, s0, s1)).toFixed(4)})`;
+      const pillT = sc.pill_t ?? (s0 + (s1 - s0) * 0.62);
+      const fp = easeOutCubic(prog(t, pillT, pillT + 0.45));
+      const pill = div.querySelector('.sketch-focus-pill');
+      pill.style.opacity = fp; pill.style.transform = `scale(${(0.92 + 0.08 * fp).toFixed(4)})`;
+      div.querySelector('.sketch-hud').style.opacity = easeOutCubic(prog(t, pillT + 0.25, pillT + 0.60));
+    };
+  }
+
+  // ========================================================
+  // 6. V1: pcb_flowchart
+  // ========================================================
+  if (type === 'pcb_flowchart') {
+    div.classList.add('t-dark-matte');
+    const cards = sc.cards || [];
+    const coords = isPortrait
+      ? [{l:52,t:282,w:294,h:112,ax:199,ay:394},{l:374,t:282,w:294,h:112,ax:521,ay:394},{l:162,t:454,w:396,h:112,ax:360,ay:566}]
+      : [{l:120,t:210,w:300,h:114,ax:270,ay:324},{l:490,t:210,w:300,h:114,ax:640,ay:324},{l:860,t:210,w:300,h:114,ax:1010,ay:324}];
+    const nodeXY = isPortrait ? [360, 774] : [640, 515];
+    const pathsD = isPortrait
+      ? [
+          `M 199 394 L 199 426 L 116 426 L 116 646 L 344 646 L 344 748`,
+          `M 521 394 L 521 426 L 604 426 L 604 646 L 376 646 L 376 748`,
+          `M 360 566 L 360 748`
+        ]
+      : [
+          `M 270 324 L 270 420 L 622 420 L 622 486`,
+          `M 640 324 L 640 486`,
+          `M 1010 324 L 1010 420 L 658 420 L 658 486`
+        ];
+    const cardsHtml = cards.slice(0, 3).map((c, ci) => {
+      const co = coords[ci];
+      return `<div class="flow-card" data-ci="${ci}" style="left:${co.l}px;top:${co.t}px;width:${co.w}px;height:${co.h}px;">
+        <div class="fc-title"><span class="fc-num">${esc(c.num)}</span>${esc(c.title)}</div>
+        <div class="fc-desc">${esc(c.desc)}</div>
+      </div>`;
+    }).join('');
+    const vb = isPortrait ? '0 0 720 1280' : '0 0 1280 720';
+    div.innerHTML = `
+      <div class="flow-wrap">
+        <div class="flow-header">
+          <div class="badge-red-lg">${esc(sc.badge || 'ALL THE ROADS')}</div>
+          <div class="flow-sub">${esc(sc.sub || '03 PATHS IN PARALLEL')}</div>
+        </div>
+        ${cardsHtml}
+        <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="${vb}" fill="none">
+          ${cards.slice(0,3).map((_,ci) => `<circle data-dot="${ci}" cx="${coords[ci].ax}" cy="${coords[ci].ay}" r="5" fill="#FFF"/>`).join('')}
+          ${pathsD.map((d,pi) => `<path data-path="${pi}" d="${d}" stroke="#FFF" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>`).join('')}
+          <g class="conv-node">
+            <circle cx="${nodeXY[0]}" cy="${nodeXY[1]}" r="42" fill="#3B2120" fill-opacity="0.88"/>
+            <circle class="conv-dash" cx="${nodeXY[0]}" cy="${nodeXY[1]}" r="42" stroke="#C82326" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+            <circle cx="${nodeXY[0]}" cy="${nodeXY[1]}" r="12" fill="#F5C81C"/>
+          </g>
+        </svg>
+        <div style="position:absolute;top:${nodeXY[1]+56}px;left:0;right:0;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#E8E8E4;letter-spacing:0.22em;">${esc(sc.node_label || 'CONVERGENCE')}</div>
+      </div>
+      ${buildOverlayTextures({ grain: true })}`;
+    root.appendChild(div);
+    const pEls = Array.from(div.querySelectorAll('[data-path]'));
+    const pLens = pEls.map(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; return l; });
+    return (t) => {
+      cards.slice(0, 3).forEach((c, ci) => {
+        const cp = easeOutCubic(prog(t, c.t_in, c.t_in + 0.24));
+        const el = div.querySelector(`[data-ci="${ci}"]`);
+        el.style.opacity = cp; el.style.transform = `translateY(${((1 - cp) * 16).toFixed(1)}px)`;
+        el.classList.toggle('lit', t >= (c.t_lit ?? c.t_in));
+        div.querySelector(`[data-dot="${ci}"]`).setAttribute('opacity', cp.toFixed(3));
+        const lp = easeInOutCubic(prog(t, c.t_in + 0.22, c.t_in + 1.25));
+        pEls[ci].style.strokeDashoffset = (pLens[ci] * (1 - lp)).toFixed(2);
+      });
+      const nodeP = easeOutCubic(prog(t, sc.node_t ?? (s0 + 2.2), (sc.node_t ?? (s0 + 2.2)) + 0.5));
+      const cg = div.querySelector('.conv-node');
+      cg.setAttribute('opacity', nodeP.toFixed(3));
+      div.querySelector('.conv-dash').setAttribute('transform', `rotate(${((t - s0) * 28).toFixed(1)} ${nodeXY[0]} ${nodeXY[1]})`);
+      if (sc.zoom_out_start) {
+        const zm = easeInOutCubic(prog(t, sc.zoom_out_start, s1));
+        const fw = div.querySelector('.flow-wrap');
+        fw.style.transform = `scale(${(1 + 0.9 * zm).toFixed(4)})`;
+        fw.style.opacity = (1 - zm).toFixed(4);
+      }
+    };
+  }
+
+  // ========================================================
+  // 7. V1: convergence_zoom
+  // ========================================================
+  if (type === 'convergence_zoom') {
+    div.classList.add('t-dark-matte');
+    const chips = sc.chips || [];
+    const inner = chips.length
+      ? `<div class="conv-chips">${chips.map((ch, ci) => `<div class="ai-chip" data-chip="${ci}">${esc(ch.label)}</div>`).join('')}</div>`
+      : `<div class="conv-title-big">${esc(sc.hero || 'THAT POINT.')}</div>`;
+    div.innerHTML = `
+      <div class="flow-wrap" style="transform-origin:50% 50%;">
+        <div class="conv-hero-box">
+          <div class="conv-pill"><span class="conv-dot"></span>${esc(sc.pill || 'CONVERGENCE NODE')}</div>
+          ${inner}
+        </div>
+        <div style="position:absolute;left:8%;right:8%;top:72%;text-align:center;">
+          <div class="cz-serif" style="font-family:'Playfair Display',Georgia,serif;font-size:32px;color:#C4C4C0;margin-bottom:6px;">${esc(sc.cap_serif || '')}</div>
+          <div class="cz-gold" style="font-weight:800;font-size:35px;color:#F5C81C;text-transform:uppercase;">${esc(sc.cap_gold || '')}</div>
+        </div>
+      </div>
+      ${buildOverlayTextures({ grain: true })}`;
+    root.appendChild(div);
+    return (t) => {
+      const enter = easeOutCubic(prog(t, s0, s0 + 0.36));
+      const fw = div.querySelector('.flow-wrap');
+      fw.style.opacity = enter.toFixed(4);
+      fw.style.transform = `scale(${((0.82 + 0.18 * enter) * (1 + 0.025 * prog(t, s0 + 0.36, s1))).toFixed(4)})`;
+      chips.forEach((ch, ci) => div.querySelector(`[data-chip="${ci}"]`).classList.toggle('lit', t >= ch.t));
+      const cs1 = easeOutCubic(prog(t, sc.cap_t ?? (s0 + 1.8), (sc.cap_t ?? (s0 + 1.8)) + 0.3));
+      div.querySelector('.cz-serif').style.opacity = cs1;
+      div.querySelector('.cz-gold').style.opacity = easeOutCubic(prog(t, (sc.cap_t ?? (s0 + 1.8)) + 0.25, (sc.cap_t ?? (s0 + 1.8)) + 0.55));
+    };
+  }
+
+  // ========================================================
+  // 8. V1: dossier_card
+  // ========================================================
+  if (type === 'dossier_card') {
+    div.innerHTML = `
+      <div class="t-dossier-wrap">
+        <div class="red-pill d-ban" style="font-size:18px;">${esc(sc.banner || '')}</div>
+        <div class="dossier-card">
+          <div class="dossier-head">
+            <span class="dossier-head-l">${esc(sc.head_left || 'KEY INSIGHT')}</span>
+            <span class="dossier-head-r">&bull; ${esc(sc.head_right || 'KEY TRAIT')}</span>
+          </div>
+          <div class="dossier-body">
+            ${sc.icon ? `<div class="dossier-icon"><img src="${esc(sc.icon)}" alt="Icon"></div>` : ''}
+            <div style="flex:1;text-align:left;">
+              <div class="hl-block"><div class="hl-bar d-hl" style="background:#F5C81C;transform:scaleX(0)"></div><div class="dossier-title">${esc(sc.title || '')}</div></div>
+              <div class="dossier-desc">${esc(sc.desc || '')}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    root.appendChild(div);
+    return (t) => {
+      const bp = easeOutCubic(prog(t, s0 + 0.1, s0 + 0.32));
+      const ban = div.querySelector('.d-ban');
+      ban.style.opacity = bp; ban.style.transform = `scaleX(${(0.15 + 0.85 * bp).toFixed(4)})`;
+      const cp = easeOutQuint(prog(t, s0 + 0.36, s0 + 0.70));
+      const card = div.querySelector('.dossier-card');
+      card.style.opacity = cp;
+      card.style.transform = `translateY(${((1 - cp) * 72).toFixed(1)}px) scale(${(0.94 + 0.06 * cp).toFixed(4)}) rotate(-1.5deg)`;
+      const hlT = sc.hl_t ?? (s0 + 1.4);
+      div.querySelector('.d-hl').style.transform = `scaleX(${easeOutCubic(prog(t, hlT, hlT + 0.42)).toFixed(4)})`;
+    };
+  }
+
+  // ========================================================
+  // 9. NEW V2/V3: archive_yellow_sub
+  // ========================================================
+  if (type === 'archive_yellow_sub') {
+    div.innerHTML = `
+      <div class="rc-scratch-line" style="left:16%;"></div>
+      <div class="rc-scratch-line" style="left:74%;"></div>
+      <div class="rc-yellow-sub-wrap"><div class="rc-yellow-sub"></div></div>
+      ${buildOverlayTextures({ grain: false, crt: !!sc.crt, dust: sc.dust !== false })}`;
+    root.appendChild(div);
+    const cues = sc.subtitles || [];
+    return (t) => {
+      // Animate subtle 16mm dust jitter & occasional vertical film scratch flicker
+      const dust = div.querySelector('.tex-dust');
+      if (dust) {
+        const step = Math.floor(t * 12);
+        dust.style.transform = `translate(${((step * 37) % 50) - 25}px, ${((step * 53) % 50) - 25}px)`;
+      }
+      const scratches = div.querySelectorAll('.rc-scratch-line');
+      scratches.forEach((sl, si) => {
+        const show = ((Math.floor(t * 15) + si * 7) % 11) < 3;
+        sl.style.opacity = show ? '0.42' : '0';
+        sl.style.left = `${(18 + ((Math.floor(t * 8) * (si + 3) * 19) % 68))}%`;
+      });
+      const active = cues.find(c => t >= c.start && t < c.end);
+      const box = div.querySelector('.rc-yellow-sub');
+      if (active) {
+        box.style.display = 'inline-block';
+        box.textContent = active.text;
+        const p = easeOutCubic(prog(t, active.start, active.start + 0.12));
+        box.style.opacity = p;
+        box.style.transform = `translateY(${((1 - p) * 6).toFixed(1)}px)`;
+      } else {
+        box.style.display = 'none';
+      }
+    };
+  }
+
+  // ========================================================
+  // 10. NEW V2: kinetic_punch_title
+  // ========================================================
+  if (type === 'kinetic_punch_title') {
+    div.classList.add('rc-kinetic-bg');
+    div.innerHTML = `
+      <div class="rc-kinetic-wrap ${sc.invert ? 'invert' : ''}">
+        <div class="rc-kin-eyebrow">${esc(sc.top || '')}</div>
+        <div class="rc-kin-hero">${esc(sc.bottom || '')}</div>
+      </div>
+      ${buildOverlayTextures({ grain: true, crt: true, dust: true })}`;
+    root.appendChild(div);
+    return (t) => {
+      const p = prog(t, s0, s1);
+      const pop = easeOutQuint(prog(t, s0, s0 + 0.22));
+      const wrap = div.querySelector('.rc-kinetic-wrap');
+      wrap.style.opacity = pop;
+      wrap.style.transform = `scale(${((0.92 + 0.08 * pop) * (1.0 + 0.09 * p)).toFixed(4)})`;
+    };
+  }
+
+  // ========================================================
+  // 11. NEW V2/V3: news_3d_clipping
+  // ========================================================
+  if (type === 'news_3d_clipping') {
+    div.classList.add('rc-news-bg');
+    const hls = sc.highlights || [];
+    let bodyHtml = '';
+    if (sc.image) {
+      bodyHtml = `<img class="rc-news-img-full" src="${esc(sc.image)}" alt="News Clipping">`;
+    } else {
+      const crumb = (sc.breadcrumb || ['HOME', 'NEWS', 'INDONESIA']).map(c => esc(c)).join('<span>&rsaquo;</span>');
+      const hlHead = renderHighlightedHTML(sc.headline || '', hls, '#F4EE26', '#111111');
+      bodyHtml = `
+        <div class="rc-news-paper">
+          <div class="rc-news-crumb">${crumb}</div>
+          <div class="rc-news-headline">${hlHead}</div>
+          <div class="rc-news-meta">
+            <span>${esc(sc.source || 'News Desk')}</span>
+            <span>&bull;</span>
+            <span>${esc(sc.date || '2026')}</span>
+          </div>
+          ${sc.lead ? `<div class="rc-news-lead">${esc(sc.lead)}</div>` : ''}
+          ${sc.photo ? `<img class="rc-news-photo" src="${esc(sc.photo)}" alt="Article photo">` : ''}
+        </div>`;
+    }
+    div.innerHTML = `
+      <div class="rc-news-3d-plane">${bodyHtml}</div>
+      <div class="rc-dof-blur-top"></div>
+      <div class="rc-dof-blur-bot"></div>
+      <div class="rc-vignette-light"></div>
+      ${buildOverlayTextures({ grain: true, crt: true, dust: false })}`;
+    root.appendChild(div);
+    return (t) => {
+      const p = prog(t, s0, s1);
+      const tiltDir = sc.tilt_dir ?? 1;
+      // Continuous organic 3D perspective camera push-in + subtle pan (signature RC clipping motion!)
+      const scVal = 1.00 + 0.11 * p;
+      const rotX = 6.5 - 2.5 * p;
+      const rotY = (-7.5 + 3.5 * p) * tiltDir;
+      const rotZ = (-1.6 + 0.9 * p) * tiltDir;
+      const tx = (18 - 36 * p) * tiltDir;
+      const ty = 12 - 26 * p;
+      div.querySelector('.rc-news-3d-plane').style.transform =
+        `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scVal.toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
+
+      hls.forEach((hl, hi) => {
+        const el = div.querySelector(`[data-hl-idx="${hi}"]`);
+        if (!el) return;
+        const tA = (typeof hl === 'object' && hl.start != null) ? hl.start : (s0 + 0.45 + hi * 0.55);
+        const tB = (typeof hl === 'object' && hl.end != null) ? hl.end : (tA + 0.50);
+        el.style.backgroundSize = `${(easeOutCubic(prog(t, tA, tB)) * 100).toFixed(2)}% 100%`;
+      });
+    };
+  }
+
+  // ========================================================
+  // 12. NEW V2: dark_quote_red_hl
+  // ========================================================
+  if (type === 'dark_quote_red_hl') {
+    div.classList.add('rc-darkquote-bg');
+    const hls = sc.highlights || [];
+    const htmlQuote = renderHighlightedHTML(sc.quote || '', hls, '#C8161D', '#FFFFFF');
+    div.innerHTML = `
+      ${sc.backdrop ? `<div class="rc-darkquote-backdrop" style="background-image:url('${esc(sc.backdrop)}')"></div>` : ''}
+      <div class="rc-darkquote-box">
+        <div class="rc-dq-text">${htmlQuote}</div>
+        ${sc.source ? `<div class="rc-dq-source">${esc(sc.source)}</div>` : ''}
+      </div>
+      ${buildOverlayTextures({ grain: true, crt: true, dust: true })}`;
+    root.appendChild(div);
+    return (t) => {
+      const p = prog(t, s0, s1);
+      div.querySelector('.rc-darkquote-box').style.transform = `scale(${(1.0 + 0.04 * p).toFixed(4)})`;
+      hls.forEach((hl, hi) => {
+        const el = div.querySelector(`[data-hl-idx="${hi}"]`);
+        if (!el) return;
+        const tA = (typeof hl === 'object' && hl.start != null) ? hl.start : (s0 + 0.55 + hi * 0.55);
+        const tB = (typeof hl === 'object' && hl.end != null) ? hl.end : (tA + 0.52);
+        el.style.backgroundSize = `${(easeOutCubic(prog(t, tA, tB)) * 100).toFixed(2)}% 100%`;
+      });
+    };
+  }
+
+  // ========================================================
+  // 13. NEW V2: split_figure_dossier
+  // ========================================================
+  if (type === 'split_figure_dossier') {
+    div.classList.add('rc-splitfig-bg');
+    const avatarInner = sc.avatar
+      ? `<img src="${esc(sc.avatar)}" alt="${esc(sc.name || '')}">`
+      : `<div class="rc-sf-avatar-mono">${esc((sc.name || 'AI').split(' ').map(w => w[0]).join('').slice(0, 2))}</div>`;
+    const rightInner = sc.proof_image
+      ? `<img class="rc-news-img-full" src="${esc(sc.proof_image)}" alt="Proof">`
+      : `<div class="rc-sf-proof-card">
+           <div class="rc-sf-quote-mark">&ldquo;</div>
+           <div class="rc-sf-proof-quote">${esc(sc.proof_quote || '')}</div>
+           <div class="rc-sf-proof-foot">
+             <span>${esc(sc.proof_author || sc.name || '')}</span>
+             <span class="rc-sf-badge">${esc(sc.proof_source || 'VERIFIED')}</span>
+           </div>
+         </div>`;
+    div.innerHTML = `
+      <div class="rc-splitfig-grid">
+        <div class="rc-sf-left">
+          <div class="rc-sf-avatar">${avatarInner}</div>
+          <div class="rc-sf-name">${esc(sc.name || '')}</div>
+          <div class="rc-sf-role">${esc(sc.role || '')}</div>
+        </div>
+        <div class="rc-sf-right">
+          <div class="rc-sf-right-motion" style="width:100%;display:flex;justify-content:center;">${rightInner}</div>
+        </div>
+      </div>
+      ${buildOverlayTextures({ grain: true, crt: true, dust: true })}`;
+    root.appendChild(div);
+    return (t) => {
+      const pop = easeOutQuint(prog(t, s0, s0 + 0.25));
+      const av = div.querySelector('.rc-sf-avatar');
+      av.style.opacity = pop; av.style.transform = `scale(${(0.86 + 0.14 * pop).toFixed(4)})`;
+      const p = prog(t, s0, s1);
+      div.querySelector('.rc-sf-right-motion').style.transform =
+        `scale(${(1.0 + 0.055 * p).toFixed(4)}) translateY(${(12 - 22 * p).toFixed(1)}px)`;
+    };
+  }
+
+  // ========================================================
+  // 14. NEW V2/V3: aroll_hud_scroll
+  // ========================================================
+  if (type === 'aroll_hud_scroll') {
+    const docBlocks = (sc.doc_lines || []).map(l =>
+      l.startsWith('#') ? `<h4>${esc(l.slice(1).trim())}</h4>` : `<div>${esc(l)}</div>`
+    ).join('');
+    div.innerHTML = `
+      <div class="rc-hud-left">
+        <div class="rc-hud-emblem">${esc(sc.emblem || 'DOC')}</div>
+        <div class="rc-hud-doc-title">${esc(sc.doc_title || '')}</div>
+      </div>
+      <div class="rc-hud-right-mask">
+        <div class="rc-hud-scroll-text">${docBlocks}</div>
+      </div>
+      <div class="rc-hud-bottom">
+        ${sc.eyebrow ? `<div class="red-pill rc-hud-pill" style="font-size:${isPortrait ? 18 : 22}px;">${esc(sc.eyebrow)}</div>` : ''}
+        <div class="rc-hud-punch">${esc(sc.punchline || '').replace(/\n/g, '<br>')}</div>
+      </div>`;
+    root.appendChild(div);
+    return (t) => {
+      const lp = easeOutCubic(prog(t, s0 + 0.12, s0 + 0.45));
+      const hl = div.querySelector('.rc-hud-left');
+      hl.style.opacity = lp; hl.style.transform = `translateX(${((1 - lp) * -28).toFixed(1)}px)`;
+
+      // Continuous vertical scrolling document lines behind/beside speaker!
+      const sp = prog(t, s0, s1);
+      div.querySelector('.rc-hud-scroll-text').style.transform = `translateY(${(40 - sp * (sc.scroll_px || 260)).toFixed(1)}px)`;
+
+      const pill = div.querySelector('.rc-hud-pill');
+      if (pill) {
+        const pp = easeOutCubic(prog(t, s0 + 0.15, s0 + 0.36));
+        pill.style.opacity = pp; pill.style.transform = `scaleX(${(0.2 + 0.8 * pp).toFixed(4)})`;
+      }
+      const punP = easeOutCubic(prog(t, sc.punch_t ?? (s0 + 0.45), (sc.punch_t ?? (s0 + 0.45)) + 0.24));
+      const pun = div.querySelector('.rc-hud-punch');
+      pun.style.opacity = punP; pun.style.transform = `translateY(${((1 - punP) * 14).toFixed(1)}px)`;
+    };
+  }
+
+  // ========================================================
+  // 15. NEW V2/V3: split_kinetic_and_tier
+  // ========================================================
+  if (type === 'split_kinetic_and_tier') {
+    const side = sc.side || 'right'; // 'left' | 'right'
+    const mode = sc.mode || 'kinetic_lime'; // 'kinetic_lime' | 'tier_diagram' | 'side_card'
+    let panelHtml = '';
+
+    if (mode === 'kinetic_lime') {
+      panelHtml = `
+        <div class="rc-kl-small">${esc(sc.small || '')}</div>
+        <div class="rc-kl-big ${sc.lime_big ? 'lime' : ''}">${esc(sc.big || '').replace(/\n/g, '<br>')}</div>
+        ${sc.italic ? `<div class="rc-kl-italic">${esc(sc.italic)}</div>` : ''}`;
+    } else if (mode === 'tier_diagram') {
+      const tiers = sc.tiers || [
+        { label: 'Developed', width: '48%' },
+        { label: 'Emerging', width: '64%' },
+        { label: 'Frontier', width: '80%', note: '≈ tarkam' },
+      ];
+      const peers = sc.peers || ['AR', 'JM', 'PA', 'BA', 'BG', 'LB', 'NG', 'UA'];
+      panelHtml = `
+        <div class="rc-tier-wrap">
+          ${tiers.map((tr, ti) => `<div class="rc-tier-bar" data-ti="${ti}" style="width:${tr.width};"><span>${esc(tr.label)}</span>${tr.note ? `<span class="rc-tier-note">${esc(tr.note)}</span>` : ''}</div>`).join('')}
+          <div class="rc-tier-bar warn" style="width:100%;">
+            <div style="display:flex;align-items:center;">
+              <span class="rc-tier-warn-lbl" style="color:#E83038;">${esc(sc.warn_label || 'Standalone')}</span>
+              <span class="rc-tier-sarcasm">${esc(sc.sarcasm_tag || 'liga sampah')}</span>
+            </div>
+            <div class="rc-tier-chips">
+              ${peers.map((p, pi) => `<span class="rc-peer-pill" data-pi="${pi}">${esc(p)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="rc-drop-token">${esc(sc.drop_token || 'ID')}</div>
+        </div>`;
+    } else if (mode === 'side_card') {
+      panelHtml = `
+        <div class="rc-sidecard">
+          <div style="text-align:left;"><span class="rc-sc-brand">${esc(sc.brand || 'NEWS.ID')}</span></div>
+          <div><span class="rc-sc-tag">${esc(sc.tag || 'STATEMENT')}</span></div>
+          <div class="rc-sc-quote">&ldquo;${esc(sc.quote || '')}&rdquo;</div>
+        </div>`;
+    }
+
+    div.innerHTML = `<div class="rc-split-panel ${side}">${panelHtml}</div>`;
+    root.appendChild(div);
+    return (t) => {
+      if (mode === 'kinetic_lime') {
+        const p1 = easeOutCubic(prog(t, s0 + 0.12, s0 + 0.34));
+        const p2 = easeOutQuint(prog(t, sc.big_t ?? (s0 + 0.35), (sc.big_t ?? (s0 + 0.35)) + 0.28));
+        const p3 = easeOutCubic(prog(t, sc.italic_t ?? (s0 + 0.85), (sc.italic_t ?? (s0 + 0.85)) + 0.30));
+        const e1 = div.querySelector('.rc-kl-small'), e2 = div.querySelector('.rc-kl-big'), e3 = div.querySelector('.rc-kl-italic');
+        e1.style.opacity = p1; e1.style.transform = `translateY(${((1 - p1) * 14).toFixed(1)}px)`;
+        e2.style.opacity = p2; e2.style.transform = `translateY(${((1 - p2) * 20).toFixed(1)}px) scale(${(0.92 + 0.08 * p2).toFixed(4)})`;
+        if (e3) { e3.style.opacity = p3; e3.style.transform = `translateY(${((1 - p3) * 16).toFixed(1)}px)`; }
+      } else if (mode === 'tier_diagram') {
+        const enter = easeOutCubic(prog(t, s0, s0 + 0.35));
+        div.querySelector('.rc-tier-wrap').style.opacity = enter;
+        // Animate peers popping in sequentially
+        div.querySelectorAll('.rc-peer-pill').forEach((el, pi) => {
+          const pp = easeOutCubic(prog(t, s0 + 0.25 + pi * 0.08, s0 + 0.42 + pi * 0.08));
+          el.style.opacity = pp; el.style.transform = `scale(${(0.75 + 0.25 * pp).toFixed(3)})`;
+        });
+        // Signature flag/token dropping down from Emerging (y=48px) -> Standalone (y=215px)!
+        const dropT = sc.drop_t ?? (s0 + 1.15);
+        const dp = easeInOutCubic(prog(t, dropT, dropT + 0.65));
+        const tok = div.querySelector('.rc-drop-token');
+        tok.style.top = `${(56 + dp * 158).toFixed(1)}px`;
+        tok.style.transform = `scale(${(1 + 0.14 * Math.sin(dp * Math.PI)).toFixed(3)})`;
+
+        // Sarcasm yellow tag pops in right after token lands
+        const sarT = sc.sarcasm_t ?? (dropT + 0.55);
+        const sp = easeOutCubic(prog(t, sarT, sarT + 0.24));
+        const sar = div.querySelector('.rc-tier-sarcasm');
+        sar.style.opacity = sp; sar.style.transform = `scaleX(${sp.toFixed(4)})`;
+      } else if (mode === 'side_card') {
+        const cp = easeOutQuint(prog(t, s0 + 0.12, s0 + 0.48));
+        const card = div.querySelector('.rc-sidecard');
+        card.style.opacity = cp;
+        const dir = side === 'right' ? 1 : -1;
+        card.style.transform = `translateX(${((1 - cp) * 70 * dir).toFixed(1)}px) scale(${(0.95 + 0.05 * cp).toFixed(4)})`;
+      }
+    };
+  }
+
+  // ========================================================
+  // 16. NEW V2: audio_waveform_circle
+  // ========================================================
+  if (type === 'audio_waveform_circle') {
+    div.classList.add('rc-wave-bg');
+    const avatarInner = sc.avatar
+      ? `<img src="${esc(sc.avatar)}" alt="Speaker">`
+      : `<div class="rc-sf-avatar-mono">${esc((sc.initials || 'VO'))}</div>`;
+    const nBars = 36;
+    const barsHtml = Array.from({ length: nBars }, (_, bi) => `<div class="rc-wbar" data-bi="${bi}" style="height:10px;"></div>`).join('');
+    div.innerHTML = `
+      <div class="rc-wave-doc-peek">
+        <div>${esc(sc.doc_peek || 'Laporan resmi tercatat menunjukkan angka yang kontras dengan pernyataan lapangan. Data operasional dan dampak publik terus dipantau secara berkala.')}</div>
+      </div>
+      <div class="rc-wave-center">
+        <div class="rc-wave-caption"></div>
+        <div class="rc-wave-avatar">${avatarInner}</div>
+        <div class="rc-wave-bars">${barsHtml}</div>
+      </div>
+      ${buildOverlayTextures({ grain: true, crt: true, dust: true })}`;
+    root.appendChild(div);
+    const cues = sc.captions || [];
+    const barEls = Array.from(div.querySelectorAll('.rc-wbar'));
+    return (t) => {
+      const active = cues.find(c => t >= c.start && t < c.end);
+      div.querySelector('.rc-wave-caption').textContent = active ? active.text : '';
+      // Organic multi-frequency symmetrical speech waveform bars
+      const speaking = active ? 1.0 : 0.25;
+      barEls.forEach((b, bi) => {
+        const centerDist = Math.abs(bi - (nBars - 1) / 2) / ((nBars - 1) / 2);
+        const bell = Math.cos(centerDist * Math.PI * 0.48);
+        const wave = 0.5 + 0.5 * Math.sin(t * (11 + (bi % 5) * 3.7) + bi * 0.9) * Math.cos(t * (6.3 + (bi % 3) * 2.1) - bi * 0.5);
+        const h = 7 + speaking * bell * (12 + 44 * Math.abs(wave));
+        b.style.height = `${h.toFixed(1)}px`;
+      });
+    };
+  }
+
+  root.appendChild(div);
+  return () => {};
+}
+
+window.loadConfig = function(cfg) {
+  CONFIG = cfg;
+  applyViewport(cfg.width || 1280, cfg.height || 720);
+  const root = document.getElementById('scenes-root');
+  root.innerHTML = '';
+  SCENE_HANDLERS = (cfg.scenes || []).map((sc, idx) => ({
+    sc,
+    el: null,
+    update: createSceneMount(sc, idx),
+    id: `sc_${idx}`
+  }));
+  SCENE_HANDLERS.forEach(h => { h.el = document.getElementById(h.id); });
+  window.renderAt(0);
+};
+
+window.renderAt = function(t) {
+  if (!CONFIG) return;
+  for (const h of SCENE_HANDLERS) {
+    const active = t >= h.sc.start && t < h.sc.end;
+    h.el.classList.toggle('active', active);
+    if (active) h.update(t);
+  }
+
+  // Render global declarative transitions (V1 + V2/V3)
+  let whiteOp = 0, amberOp = 0, leakOp = 0, leakY = 0, burnOp = 0, burnScale = 1, redWipeOp = 0, redWipeClip = 0, blackOp = 0;
+  let redWipeLabel = '';
+
+  for (const tx of (CONFIG.transitions || [])) {
+    if (t < tx.start || t > tx.end) continue;
+    const p = prog(t, tx.start, tx.end);
+    const mid = tx.peak ?? 0.5;
+
+    if (tx.type === 'white_flash') {
+      const a = p < mid ? easeInOutCubic(p / mid) : (1 - easeOutCubic((p - mid) / (1 - mid)));
+      whiteOp = Math.max(whiteOp, a * (tx.max_opacity ?? 0.94));
+    } else if (tx.type === 'amber_haze') {
+      const a = p < mid ? easeInOutCubic(p / mid) : (1 - easeOutCubic((p - mid) / (1 - mid)));
+      amberOp = Math.max(amberOp, a * (tx.max_opacity ?? 0.80));
+    } else if (tx.type === 'golden_light_leak') {
+      if (p < 0.45) {
+        const lp = easeInOutCubic(p / 0.45);
+        leakOp = Math.max(leakOp, Math.min(1, lp * 1.15));
+        leakY = (1 - lp) * -320;
+      }
+      if (p >= 0.35) {
+        const wp = p < 0.62 ? easeInOutCubic((p - 0.35) / 0.27) : (1 - easeOutCubic((p - 0.62) / 0.38));
+        whiteOp = Math.max(whiteOp, wp);
+      }
+    } else if (tx.type === 'film_burn_marker') {
+      // NEW V3: snappy 16mm fiery amber/white film-burn + hand-drawn orange '<' mark!
+      const a = p < 0.45 ? easeOutCubic(p / 0.45) : (1 - easeInOutCubic((p - 0.45) / 0.55));
+      burnOp = Math.max(burnOp, Math.min(1, a * 1.12));
+      burnScale = 1.0 + 0.14 * p;
+    } else if (tx.type === 'red_mask_wipe') {
+      // NEW V2: crimson bar kinetic text wipe (e.g. TAPI TERNYATA!)
+      redWipeOp = p < 0.82 ? 1 : (1 - (p - 0.82) / 0.18);
+      redWipeClip = easeOutQuint(Math.min(1, p / 0.42));
+      redWipeLabel = tx.text || 'TAPI TERNYATA';
+    } else if (tx.type === 'fade_black') {
+      blackOp = Math.max(blackOp, tx.dir === 'in' ? (1 - easeInOutCubic(p)) : easeInOutCubic(p));
+    }
+  }
+
+  document.getElementById('tx-white').style.opacity = whiteOp.toFixed(4);
+  document.getElementById('tx-amber').style.opacity = amberOp.toFixed(4);
+  const lk = document.getElementById('tx-leak');
+  lk.style.opacity = leakOp.toFixed(4);
+  lk.style.transform = `translateY(${leakY.toFixed(1)}px)`;
+
+  const fb = document.getElementById('tx-filmburn');
+  fb.style.opacity = burnOp.toFixed(4);
+  fb.style.transform = `scale(${burnScale.toFixed(4)})`;
+
+  const rw = document.getElementById('tx-redwipe');
+  rw.style.opacity = redWipeOp.toFixed(4);
+  if (redWipeOp > 0.01) {
+    document.getElementById('tx-redwipe-text').textContent = redWipeLabel;
+    document.getElementById('tx-redwipe-box').style.transform = `scaleX(${(0.05 + 0.95 * redWipeClip).toFixed(4)})`;
+  }
+  document.getElementById('tx-black').style.opacity = blackOp.toFixed(4);
+};
+</script>
+</body>
+</html>
